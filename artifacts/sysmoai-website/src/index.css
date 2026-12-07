@@ -435,3 +435,12 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* Article tables (blog and answers HTML) scroll inside themselves on narrow
+   screens instead of widening the whole page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

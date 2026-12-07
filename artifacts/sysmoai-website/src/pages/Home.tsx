@@ -1623,7 +1623,7 @@ export default function Home() {
                   { label: 'Notion OS',                  href: '/services/notion-os'     },
                   { label: 'n8n Automation',             href: '/services/n8n-automation'},
                   { label: 'AI Agent Design',            href: '/services/ai-agent-dev'  },
-                  { label: 'Lead Rescue System',         href: '/lead-rescue'            },
+                  { label: 'Lead Rescue System',         href: '/for/f-commerce'         },
                   { label: 'SEO Expert',                 href: '/services'               },
                   { label: 'AI Coaching',                href: '/services/ai-coaching'   },
                 ].map(tag => (
