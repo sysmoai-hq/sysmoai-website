@@ -1,5 +1,6 @@
 # Audience pages → specific blog group pages (301)
 /for/sme-founders       /for/f-commerce                 301
+/for/sme                /for/f-commerce                 301
 /for/students           /blog?group=students             301
 /for/job-seekers        /blog?group=job-seekers          301
 /for/freelancers        /blog?group=freelancers          301
@@ -16,6 +17,12 @@
 /services/ai-agent-dev        /services/other-engagements     301
 /services/n8n-automation      /services/other-engagements     301
 /services/corporate-training  /services/other-engagements     301
+/services/custom-ai-system    /services/other-engagements     301
 
-# SPA fallback (must be last)
-/*    /index.html   200
+# Dead internal links found in the 2026-12-08 launch audit (301)
+/lead-rescue            /for/f-commerce                 301
+/free-audit             /free-ai-audit                  301
+
+# The SPA fallback is not declared here. Cloudflare Workers static assets
+# rejects a "/* /index.html 200" rule; assets.not_found_handling in
+# wrangler.jsonc does that job.

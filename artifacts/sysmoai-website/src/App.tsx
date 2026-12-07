@@ -97,6 +97,9 @@ function Router() {
             <Route path="/services/corporate-training">
               <RedirectTo to="/services/other-engagements" />
             </Route>
+            <Route path="/services/custom-ai-system">
+              <RedirectTo to="/services/other-engagements" />
+            </Route>
 
             {/* Primary audience page */}
             <Route path="/for/f-commerce" component={ForFCommerce} />
@@ -104,6 +107,15 @@ function Router() {
             {/* Demoted audience pages → blog or wedge */}
             <Route path="/for/sme-founders">
               <RedirectTo to="/for/f-commerce" />
+            </Route>
+            <Route path="/for/sme">
+              <RedirectTo to="/for/f-commerce" />
+            </Route>
+            <Route path="/lead-rescue">
+              <RedirectTo to="/for/f-commerce" />
+            </Route>
+            <Route path="/free-audit">
+              <RedirectTo to="/free-ai-audit" />
             </Route>
             <Route path="/for/students">
               <RedirectTo to="/blog?group=students" />

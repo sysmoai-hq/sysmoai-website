@@ -8,6 +8,9 @@ out-tsc/
 .expo/
 .expo-shared/
 
+# Wrangler local state
+.wrangler/
+
 # Dependencies
 node_modules/
 

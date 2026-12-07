@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers static assets config for https://sysmoai.com
+  // Assets only: no Worker script, no bindings, no secrets.
+  // Build first (pnpm run build at the repo root), then deploy from this folder.
+  // Deploying this file attaches sysmoai.com and www.sysmoai.com to the Worker,
+  // so `wrangler deploy` IS the production go-live. It needs the owner's approval.
+  "name": "sysmoai-website",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/public",
+    "not_found_handling": "single-page-application",
+    "html_handling": "drop-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "sysmoai.com", "custom_domain": true },
+    { "pattern": "www.sysmoai.com", "custom_domain": true }
+  ]
+}
