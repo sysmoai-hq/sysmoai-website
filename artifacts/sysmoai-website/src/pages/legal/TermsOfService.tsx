@@ -7,7 +7,7 @@ export default function TermsOfService() {
   React.useEffect(() => { document.title = 'Terms of Service | SYSmoAI'; }, []);
   return (
     <div className="bg-white min-h-screen">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 pt-32 md:pb-24 md:pt-40">
         <motion.div initial="hidden" animate="show" variants={fadeUp}>
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Terms of Service</h1>
           <p className="text-slate-500 mb-10">Last updated: April 14, 2026</p>

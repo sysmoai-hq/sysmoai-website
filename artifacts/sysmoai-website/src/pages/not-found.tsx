@@ -10,7 +10,7 @@ export default function NotFound() {
 
   return (
     <div
-      className="min-h-[60vh] w-full flex flex-col items-center justify-center px-4 text-center"
+      className="min-h-[80vh] w-full pt-[72px] flex flex-col items-center justify-center px-4 text-center"
       style={{ background: isDark ? '#0A0B0F' : 'linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 100%)' }}
     >
       <div className="mb-8">

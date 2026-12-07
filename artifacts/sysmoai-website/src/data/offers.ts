@@ -1,0 +1,326 @@
+/**
+ * SYSmoAI engagement catalogue — premium English site (2026-12).
+ *
+ * Source drafts: Drive BP03 / SYS-COM-03 offer catalog, O03-C07 (Workflow
+ * Assessment copy), O04-C07 (One-Workflow Build Sprint copy), O05-C01
+ * (Advisory Retainer card). No price is approved, so no figure appears here:
+ * every engagement is quoted as a fixed scope in a written proposal.
+ *
+ * Claim rules (U01 charter + BP03 §C): no guaranteed ROI, revenue, time saved
+ * or rankings; no 24/7; no unlimited work; no client names or results without
+ * written consent; human approval before anything customer-facing is sent.
+ */
+
+export interface Offer {
+  slug: string;
+  number: string;
+  name: string;
+  short: string;
+  headline: string;
+  summary: string;
+  forWhom: string[];
+  outcomes: string[];
+  deliverables: string[];
+  process: { step: string; detail: string }[];
+  notIncluded: string[];
+  timeline: string;
+  commercial: string;
+  faq: { q: string; a: string }[];
+}
+
+export const OFFERS: Offer[] = [
+  {
+    slug: 'ai-workflow-assessment',
+    number: '01',
+    name: 'AI Workflow Assessment',
+    short: 'Find the real bottleneck before you spend on automation.',
+    headline: 'Before you automate, find the actual bottleneck.',
+    summary:
+      'A fixed-scope diagnostic of the workflows that cost you the most time, money or risk. We map how the work really happens, compare every option — including buying nothing — and hand you a written decision you can act on with us or without us.',
+    forWhom: [
+      'Leadership teams under pressure to "do something with AI" who want a grounded plan first',
+      'Operations leaders with a costly, repetitive process and no clear owner for fixing it',
+      'Companies that tried AI tools and saw little change in how work actually gets done',
+    ],
+    outcomes: [
+      'A clear view of where AI helps, where simpler fixes win, and where nothing should change',
+      'A ranked shortlist of opportunities with effort, cost categories and risk for each',
+      'A recommended first build with a written acceptance test, ready to scope',
+    ],
+    deliverables: [
+      'Current-state map of each workflow in scope: steps, people, tools, hand-offs and failure points',
+      'Options comparison per workflow: process change, off-the-shelf tool, custom build, or no change',
+      'Data, security and privacy notes for each option',
+      'Indicative cost categories for build and running (your tools, APIs, hosting, support)',
+      'A written decision report and a 60-minute walkthrough with your team',
+    ],
+    process: [
+      { step: 'Scoping call', detail: 'We agree which workflows are in scope and who we need to speak with.' },
+      { step: 'Interviews and walkthroughs', detail: 'We watch the work being done and collect real examples, not just the process document.' },
+      { step: 'Analysis', detail: 'We test options against your constraints: data, budget, team skills and risk appetite.' },
+      { step: 'Decision report', detail: 'You receive the written report and we walk through it together.' },
+    ],
+    notIncluded: [
+      'Building or configuring any system (that is a Build Sprint)',
+      'Promises of savings or revenue — we show the evidence and the trade-offs, you decide',
+    ],
+    timeline: 'Usually one to three weeks, depending on how many workflows and people are involved.',
+    commercial: 'Fixed fee, agreed in writing before we start.',
+    faq: [
+      {
+        q: 'What if the answer is "do not use AI here"?',
+        a: 'Then that is the recommendation. A process change or an existing tool is often the better answer, and the report will say so.',
+      },
+      {
+        q: 'Do we have to build with you afterwards?',
+        a: 'No. The report is written so that your own team or another provider can act on it.',
+      },
+    ],
+  },
+  {
+    slug: 'build-sprint',
+    number: '02',
+    name: 'Build Sprint',
+    short: 'One workflow, built properly, tested and handed over.',
+    headline: 'One workflow, built to a written acceptance test.',
+    summary:
+      'We design, build and test one AI-assisted workflow end to end — inside the tools you already use — then train your team and hand everything over. Scope and the acceptance test are fixed in writing before any build work begins.',
+    forWhom: [
+      'Teams with one recurring process that is clearly worth automating',
+      'Companies that completed an assessment and want the first build done right',
+      'Leaders who want a working system, not a slide deck',
+    ],
+    outcomes: [
+      'A working workflow in production, passing the acceptance test agreed at the start',
+      'Human approval built in wherever the system drafts something a customer will see',
+      'Your team trained to run it, with documentation they can actually follow',
+    ],
+    deliverables: [
+      'Solution design and written acceptance test, signed off before build',
+      'The workflow built in your accounts: automations, prompts, integrations and checks',
+      'Test record against the acceptance criteria, using your real examples',
+      'Runbook, recorded walkthrough and a live handover session',
+      'A defined support window after go-live, set out in the proposal',
+    ],
+    process: [
+      { step: 'Design', detail: 'We confirm the workflow, the data it touches, and what "working" means in measurable terms.' },
+      { step: 'Build', detail: 'We build in short cycles and show progress on your real cases, not demos.' },
+      { step: 'Test', detail: 'We run the acceptance test with your team and fix what fails.' },
+      { step: 'Handover', detail: 'Training, documentation and ownership transfer of every account and credential.' },
+    ],
+    notIncluded: [
+      'Open-ended scope: anything beyond the agreed workflow is quoted separately',
+      'Third-party subscription, API and hosting costs, which are billed to you directly',
+    ],
+    timeline: 'Typically two to six weeks from signed scope, depending on integrations.',
+    commercial: 'Fixed price for a fixed scope, set out in the proposal.',
+    faq: [
+      {
+        q: 'Which tools do you build with?',
+        a: 'Whatever fits your stack and team — workflow platforms such as n8n or Make, the major model providers, and your existing CRM, helpdesk, documents and spreadsheets. We prefer tools your team can maintain.',
+      },
+      {
+        q: 'Who owns the result?',
+        a: 'You do. Everything is built in your accounts, and every credential, prompt and configuration is handed over.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-systems-and-agents',
+    number: '03',
+    name: 'AI Systems & Agents',
+    short: 'Custom agents and connected systems for complex operations.',
+    headline: 'Custom AI systems, designed for the way your business runs.',
+    summary:
+      'For work that spans several teams, systems or data sources: AI agents that triage, draft, retrieve and route work; assistants that answer from your own documents; and integrations that connect your CRM, helpdesk, data and messaging. Engineered with evaluation, logging and human control from day one.',
+    forWhom: [
+      'Organisations with high-volume, multi-step operations across several systems',
+      'Teams that need answers grounded in their own documents and data',
+      'Companies that need an AI capability inside an existing product or platform',
+    ],
+    outcomes: [
+      'Agents and assistants that act within clearly defined permissions',
+      'Every important action logged and reviewable; people approve what matters',
+      'A system your engineers can extend, with documentation and tests',
+    ],
+    deliverables: [
+      'Architecture and data-flow design, including security and privacy review points',
+      'Agents, retrieval over your documents, and integrations with your systems',
+      'Evaluation set and test results for accuracy and failure cases',
+      'Monitoring, logging and approval steps for sensitive actions',
+      'Technical documentation and handover to your team',
+    ],
+    process: [
+      { step: 'Discovery', detail: 'Systems, data, users and risks — usually through an AI Workflow Assessment.' },
+      { step: 'Architecture', detail: 'A written design and phased plan, priced phase by phase.' },
+      { step: 'Build in phases', detail: 'Each phase ends in a working, tested increment you can use.' },
+      { step: 'Hardening and handover', detail: 'Evaluation, monitoring, documentation and team training.' },
+    ],
+    notIncluded: [
+      'Fully autonomous actions on payments, contracts or customer messages without human approval',
+      'Unsupported or unofficial integrations that break a platform’s terms',
+    ],
+    timeline: 'Phased. Each phase is scoped and priced on its own, so you can stop at any phase.',
+    commercial: 'Scoped proposal per phase.',
+    faq: [
+      {
+        q: 'Do you train custom models?',
+        a: 'Rarely needed. Most business problems are solved better with existing models, good retrieval over your data, and careful workflow design. If fine-tuning is genuinely the better route, the design will show why.',
+      },
+      {
+        q: 'How do you handle sensitive data?',
+        a: 'Data handling is part of the design: what leaves your systems, which providers process it, retention, and access. We agree it in writing before build.',
+      },
+    ],
+  },
+  {
+    slug: 'managed-ai-operations',
+    number: '04',
+    name: 'Managed AI Operations',
+    short: 'Ongoing care, monitoring and improvement for your AI systems.',
+    headline: 'Your AI systems, looked after every month.',
+    summary:
+      'AI systems drift: models change, tools update, your processes evolve. A capped monthly engagement to keep what we built — or what you already run — working, measured and improving, with a named person responsible.',
+    forWhom: [
+      'Companies running AI workflows in daily operations',
+      'Teams without in-house capacity to monitor and maintain them',
+      'Leaders who want a regular, written view of what their AI systems are doing',
+    ],
+    outcomes: [
+      'Problems caught and fixed before they reach customers',
+      'A monthly written report on usage, issues and improvements',
+      'A planned backlog of improvements, prioritised with you',
+    ],
+    deliverables: [
+      'Monitoring of agreed workflows and their failure alerts',
+      'A capped number of hours each month for fixes and improvements',
+      'Monthly report and review call',
+      'Replies on business days, with the response target set out in the agreement',
+    ],
+    process: [
+      { step: 'Onboarding', detail: 'We review the systems in scope and agree what is monitored and how.' },
+      { step: 'Monthly cycle', detail: 'Monitor, fix, improve, report — within the agreed hours.' },
+      { step: 'Quarterly review', detail: 'We revisit priorities and the scope of the engagement with you.' },
+    ],
+    notIncluded: [
+      'Unlimited work: hours are capped, and new builds are scoped separately',
+      'Round-the-clock on-call cover',
+    ],
+    timeline: 'Monthly, after an onboarding review.',
+    commercial: 'Monthly fee for a capped scope, set out in the agreement.',
+    faq: [
+      {
+        q: 'Can you look after systems you did not build?',
+        a: 'Yes, after an onboarding review. If something needs to be rebuilt to be maintainable, we will say so before taking it on.',
+      },
+    ],
+  },
+  {
+    slug: 'executive-ai-training',
+    number: '05',
+    name: 'Executive & Team AI Training',
+    short: 'Practical AI capability for leaders and teams.',
+    headline: 'Practical AI capability, built around your team’s real work.',
+    summary:
+      'Briefings for leadership and hands-on sessions for teams, built from your own workflows rather than generic demos. Each programme ends with usage guidelines your team can follow and a short list of next steps.',
+    forWhom: [
+      'Leadership teams setting AI direction, policy and budget',
+      'Departments that need to use AI tools well, safely and consistently',
+      'Organisations preparing an internal AI usage policy',
+    ],
+    outcomes: [
+      'Leaders who can judge AI proposals and vendors with confidence',
+      'Teams using AI tools on real tasks, with clear rules on data and review',
+      'A written AI usage guideline tailored to your organisation',
+    ],
+    deliverables: [
+      'Pre-session review of your workflows and current tool use',
+      'Executive briefing and/or hands-on team workshops',
+      'Practice exercises built from your own documents and tasks',
+      'AI usage guideline draft and a next-steps memo',
+    ],
+    process: [
+      { step: 'Needs review', detail: 'Short interviews and a look at how your teams work today.' },
+      { step: 'Programme design', detail: 'Sessions shaped around your workflows, roles and risk rules.' },
+      { step: 'Delivery', detail: 'Live remote sessions.' },
+      { step: 'Follow-up', detail: 'Usage guideline, materials and a next-steps memo.' },
+    ],
+    notIncluded: [
+      'Certification or accreditation',
+      'Legal sign-off of your AI policy — we draft, your counsel approves',
+    ],
+    timeline: 'Single sessions or multi-week programmes.',
+    commercial: 'Quoted per programme.',
+    faq: [
+      {
+        q: 'Is this a course?',
+        a: 'No. It is built around your organisation’s work, tools and rules, so what people practise is what they will actually do on Monday.',
+      },
+    ],
+  },
+];
+
+export const offerBySlug = (slug: string) => OFFERS.find((o) => o.slug === slug);
+
+export const PRINCIPLES = [
+  {
+    title: 'A written acceptance test',
+    body: 'Every build starts with a written definition of “working”, agreed before any build work. We are done when it passes.',
+  },
+  {
+    title: 'People approve what matters',
+    body: 'Where a system drafts something a customer will see, or touches money or contracts, a person approves it first.',
+  },
+  {
+    title: 'You own everything',
+    body: 'Systems are built in your accounts. Every credential, prompt, configuration and document is yours at handover.',
+  },
+  {
+    title: 'Simplest option first',
+    body: 'We compare process changes and existing tools before custom builds — and say so when AI is not the answer.',
+  },
+  {
+    title: 'Fixed scope, in writing',
+    body: 'Scope, exclusions, timeline and price are agreed in a written proposal. Changes are quoted, never assumed.',
+  },
+  {
+    title: 'No invented proof',
+    body: 'We do not publish client names, logos or results without written consent. What you read here is what we do.',
+  },
+];
+
+export const PROCESS = [
+  { n: '01', title: 'Discovery call', body: '30 minutes to understand your situation and whether we are the right fit. No charge.' },
+  { n: '02', title: 'Assessment', body: 'Where the right first step is unclear, a fixed-fee assessment produces a written decision.' },
+  { n: '03', title: 'Proposal', body: 'Fixed scope, exclusions, acceptance test, timeline and price — in writing.' },
+  { n: '04', title: 'Build and test', body: 'Short cycles on your real cases, finishing with the agreed acceptance test.' },
+  { n: '05', title: 'Handover', body: 'Training, documentation and full ownership transfer.' },
+  { n: '06', title: 'Run and improve', body: 'Optional managed operations to keep systems healthy as things change.' },
+];
+
+export const CAPABILITIES = [
+  {
+    title: 'Customer operations',
+    body: 'Enquiry triage, reply drafting with approval, routing, and follow-up tracking across email, chat and messaging channels.',
+  },
+  {
+    title: 'Sales operations',
+    body: 'Lead qualification, CRM updates, meeting preparation and proposal drafting from your own templates.',
+  },
+  {
+    title: 'Back office',
+    body: 'Document intake and extraction, invoice and order processing, reconciliation checks and reporting.',
+  },
+  {
+    title: 'Knowledge access',
+    body: 'Internal assistants that answer from your policies, manuals and records — with sources shown.',
+  },
+  {
+    title: 'Marketing operations',
+    body: 'Content workflows with editorial review, and visibility in search engines and AI answer engines.',
+  },
+  {
+    title: 'Product and engineering',
+    body: 'AI features inside your product, model and tool integrations, and connectors for your internal systems.',
+  },
+];

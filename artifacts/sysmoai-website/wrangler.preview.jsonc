@@ -1,0 +1,14 @@
+{
+  // Preview only: workers.dev address, no custom domains, hidden from search.
+  // Build, then `node scripts/make-preview.mjs`, then deploy with
+  // `wrangler deploy -c wrangler.preview.jsonc`. Never add routes here.
+  "name": "sysmoai-website-preview",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/preview",
+    "not_found_handling": "single-page-application",
+    "html_handling": "drop-trailing-slash"
+  }
+}

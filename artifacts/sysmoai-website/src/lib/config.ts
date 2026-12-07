@@ -13,10 +13,3 @@ export const BRAND = {
   city: "Dhaka",
   founded: "2026",
 };
-
-export const STATS = [
-  { label: "Years Building AI Systems", value: "3+" },
-  { label: "Client Categories", value: "8+" },
-  { label: "Automation Running", value: "24/7" },
-  { label: "Client-Owned Systems", value: "100%" },
-];

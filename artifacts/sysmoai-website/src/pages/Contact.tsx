@@ -1,125 +1,133 @@
-import React, { useState } from 'react';
-import { MessageCircle, Mail, MapPin } from 'lucide-react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { WA_URLS, WA_NUMBER } from '../lib/whatsapp';
+import { PageHero, Section } from '@/components/site/ui';
+import { OFFERS } from '@/data/offers';
+import { WA_NUMBER } from '@/lib/whatsapp';
 import { EMAIL } from '@/lib/config';
-import { useTheme } from '@/contexts/ThemeContext';
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  contact: z.string().min(5, 'Please enter your email or WhatsApp number'),
-  message: z.string().min(10, 'Please describe the workflow or problem in at least 10 characters'),
+  name: z.string().min(2, 'Please enter your name'),
+  company: z.string().optional(),
   service: z.string().optional(),
+  message: z.string().min(20, 'A few sentences help us prepare (at least 20 characters)'),
 });
 
 type FormData = z.infer<typeof schema>;
 
+function compose(d: FormData) {
+  return [
+    `Name: ${d.name}`,
+    d.company ? `Company: ${d.company}` : null,
+    d.service ? `Interest: ${d.service}` : null,
+    '',
+    d.message,
+  ]
+    .filter((l): l is string => l !== null)
+    .join('\n');
+}
+
+/**
+ * There is no server behind the form: it opens the visitor's own email client
+ * (or WhatsApp) with the message filled in, and nothing is stored by the site.
+ */
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const { isDark } = useTheme();
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const [sent, setSent] = useState<'email' | 'whatsapp' | null>(null);
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  const bg1 = isDark ? '#0A0B0F' : '#FFFFFF';
-  const bg2 = isDark ? '#0D0F14' : '#F8FAFC';
-  const heading = isDark ? '#F8FAFC' : '#0F172A';
-  const body = isDark ? '#94A3B8' : '#475569';
-  const border = isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0';
-  const inputBg = isDark ? 'rgba(255,255,255,0.05)' : '#FFFFFF';
+  const byEmail = handleSubmit((d) => {
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(compose(d))}`;
+    setSent('email');
+  });
+  const byWhatsApp = handleSubmit((d) => {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(compose(d))}`, '_blank', 'noopener,noreferrer');
+    setSent('whatsapp');
+  });
 
-  React.useEffect(() => {
-    document.title = 'Contact SYSmoAI | Discuss an AI Systems or Automation Project';
-  }, []);
-
-  const onSubmit = async (data: FormData) => {
-    const hp = document.querySelector<HTMLInputElement>('form input[name="website"]');
-    if (hp?.value) return;
-    const lines = [
-      `Name: ${data.name}`,
-      `Contact: ${data.contact}`,
-      data.service ? `Interest: ${data.service}` : null,
-      '',
-      data.message,
-    ].filter((line): line is string => line !== null);
-    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
-  };
+  const field = 'mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[16px] text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20';
+  const error = 'mt-2 text-sm text-red-600';
 
   return (
-    <div style={{ background: bg1 }}>
-      <section className="py-24 md:py-28">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-blue-500 mb-5">Contact SYSmoAI</p>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight" style={{ color: heading }}>Start with the workflow.</h1>
-          <p className="text-lg leading-relaxed max-w-3xl mt-6" style={{ color: body }}>
-            Tell us what happens today, which tools are involved, where the bottleneck is, and what outcome you want. We will use that context to decide whether a scoped AI or automation engagement is appropriate.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-20" style={{ background: bg2 }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-2xl font-bold mb-5" style={{ color: heading }}>Direct contact</h2>
-            <div className="space-y-4">
-              <a href={WA_URLS.general} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 rounded-xl hover:border-blue-500" style={{ color: body, border: `1px solid ${border}` }}>
-                <MessageCircle size={20} className="text-green-500" /> WhatsApp
-              </a>
-              <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 p-4 rounded-xl hover:border-blue-500" style={{ color: body, border: `1px solid ${border}` }}>
-                <Mail size={20} className="text-blue-500" /> {EMAIL}
-              </a>
-              <div className="flex items-center gap-3 p-4 rounded-xl" style={{ color: body, border: `1px solid ${border}` }}>
-                <MapPin size={20} className="text-blue-500" /> Dhaka, Bangladesh
-              </div>
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Start with the workflow."
+        lead="Tell us what happens today, which tools are involved, where it breaks and what you want instead. We reply on business days."
+      />
+      <Section tone="white">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+          <form onSubmit={byEmail} noValidate className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <label className="block text-sm font-medium">
+                Name
+                <input {...register('name')} autoComplete="name" className={field} />
+                {errors.name && <span className={error}>{errors.name.message}</span>}
+              </label>
+              <label className="block text-sm font-medium">
+                Company
+                <input {...register('company')} autoComplete="organization" className={field} />
+              </label>
             </div>
-            <div className="mt-7 rounded-2xl p-6" style={{ background: bg1, border: `1px solid ${border}` }}>
-              <h3 className="font-bold mb-3" style={{ color: heading }}>Useful context to include</h3>
-              <ul className="space-y-2 text-sm" style={{ color: body }}>
-                <li>• Current workflow and tools</li>
-                <li>• The recurring bottleneck or manual work</li>
-                <li>• Desired outcome</li>
-                <li>• Any access, security, compliance, or timeline constraints</li>
-              </ul>
+            <label className="block text-sm font-medium">
+              What are you interested in?
+              <select {...register('service')} className={field}>
+                <option value="">Not sure yet</option>
+                {OFFERS.map((o) => (
+                  <option key={o.slug} value={o.name}>
+                    {o.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm font-medium">
+              The workflow or problem
+              <textarea {...register('message')} rows={6} className={field} />
+              {errors.message && <span className={error}>{errors.message.message}</span>}
+            </label>
+            <p className="text-sm leading-relaxed text-ink-soft">
+              Please do not include passwords, keys or sensitive personal data. This form opens your own email or
+              WhatsApp with the message filled in — you send it; the website stores nothing.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <button type="submit" className="rounded-full bg-ink px-7 py-3.5 text-[15px] font-medium text-white hover:bg-brand">
+                Continue by email
+              </button>
+              <button type="button" onClick={byWhatsApp} className="rounded-full border border-ink/15 px-7 py-3.5 text-[15px] font-medium hover:border-ink/40">
+                Continue on WhatsApp
+              </button>
             </div>
-          </div>
-
-          <div>
-            {submitted ? (
-              <div className="rounded-2xl p-8" style={{ background: bg1, border: `1px solid ${border}` }}>
-                <h2 className="text-2xl font-bold mb-3" style={{ color: heading }}>Inquiry ready for WhatsApp.</h2>
-                <p style={{ color: body }}>Your message has been prepared in WhatsApp. Review it there, press send, and SYSmoAI will respond on the channel you prefer. If WhatsApp did not open, use the direct WhatsApp link or email address on the left.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 rounded-2xl p-7" style={{ background: bg1, border: `1px solid ${border}` }}>
-                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
-                  <label>Website (leave blank)<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold mb-1.5" style={{ color: heading }}>Name *</label>
-                  <input {...register('name')} className="w-full px-4 py-3 rounded-xl outline-none" style={{ background: inputBg, color: heading, border: `1px solid ${border}` }} />
-                  {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold mb-1.5" style={{ color: heading }}>Email or WhatsApp *</label>
-                  <input {...register('contact')} className="w-full px-4 py-3 rounded-xl outline-none" style={{ background: inputBg, color: heading, border: `1px solid ${border}` }} />
-                  {errors.contact && <p className="text-red-500 text-sm mt-1">{errors.contact.message}</p>}
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold mb-1.5" style={{ color: heading }}>Workflow / problem *</label>
-                  <textarea {...register('message')} rows={6} className="w-full px-4 py-3 rounded-xl outline-none resize-none" style={{ background: inputBg, color: heading, border: `1px solid ${border}` }} />
-                  {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>}
-                </div>
-                <button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors">
-                  {isSubmitting ? 'Opening WhatsApp…' : 'Send inquiry via WhatsApp'}
-                </button>
-                <p className="text-xs" style={{ color: body }}>Submitting opens WhatsApp with your message pre-filled. Nothing is stored on this website.</p>
-              </form>
+            {sent && (
+              <p role="status" className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-ink">
+                {sent === 'email'
+                  ? `Your email app should now be open. If it is not, write to ${EMAIL}.`
+                  : 'WhatsApp should now be open in a new tab. Press send there to reach us.'}
+              </p>
             )}
-          </div>
+          </form>
+
+          <aside className="space-y-8 rounded-2xl border border-ink/10 bg-paper p-8">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">Email</p>
+              <a href={`mailto:${EMAIL}`} className="mt-2 block text-lg font-medium hover:text-brand">
+                {EMAIL}
+              </a>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">Location</p>
+              <p className="mt-2 text-lg">Dhaka, Bangladesh (UTC+6)</p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">What happens next</p>
+              <ol className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-soft">
+                <li>1. We read your message and reply with questions or times.</li>
+                <li>2. A 30-minute discovery call.</li>
+                <li>3. If it is a fit, a written scope and proposal.</li>
+              </ol>
+            </div>
+          </aside>
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }
