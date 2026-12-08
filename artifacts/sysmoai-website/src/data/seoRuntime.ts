@@ -191,6 +191,11 @@ const DEFAULT_RUNTIME_SEO: RuntimeSeo = {
   ogType: 'website',
 };
 
+/** SEO for a known route, or undefined when the path is not a page of this site. */
+export function findRuntimeSeo(location: string): RuntimeSeo | undefined {
+  return runtimeSeoConfig[location] ?? blogRuntimeConfig[location] ?? answersRuntimeConfig[location];
+}
+
 export function getRuntimeSeo(location: string): RuntimeSeo {
-  return runtimeSeoConfig[location] ?? blogRuntimeConfig[location] ?? answersRuntimeConfig[location] ?? DEFAULT_RUNTIME_SEO;
+  return findRuntimeSeo(location) ?? DEFAULT_RUNTIME_SEO;
 }
