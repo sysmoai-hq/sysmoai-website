@@ -23,6 +23,7 @@
 /lead-rescue            /for/f-commerce                 301
 /free-audit             /free-ai-audit                  301
 
-# The SPA fallback is not declared here. Cloudflare Workers static assets
-# rejects a "/* /index.html 200" rule; assets.not_found_handling in
-# wrangler.jsonc does that job.
+# There is no SPA fallback. Every real route has its own HTML file, and
+# assets.not_found_handling = "404-page" in wrangler.jsonc serves 404.html
+# with a 404 status for anything else. (Cloudflare Workers static assets
+# also rejects a "/* /index.html 200" rule.)

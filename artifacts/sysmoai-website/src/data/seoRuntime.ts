@@ -183,19 +183,8 @@ const blogRuntimeConfig: Record<string, RuntimeSeo> = Object.fromEntries(
   ]),
 );
 
-const DEFAULT_RUNTIME_SEO: RuntimeSeo = {
-  title: 'SYSmoAI — Stop Losing Orders in Your DMs | F-Commerce AI Bangladesh',
-  description:
-    "Bangladesh's F-Commerce Operating System. Bangla DM reply-draft agents, order trackers, and bKash workflows for Facebook sellers in Dhaka — target 14-day build for ৳50,000.",
-  canonical: `${SITE_URL}/`,
-  ogType: 'website',
-};
-
 /** SEO for a known route, or undefined when the path is not a page of this site. */
 export function findRuntimeSeo(location: string): RuntimeSeo | undefined {
   return runtimeSeoConfig[location] ?? blogRuntimeConfig[location] ?? answersRuntimeConfig[location];
 }
 
-export function getRuntimeSeo(location: string): RuntimeSeo {
-  return findRuntimeSeo(location) ?? DEFAULT_RUNTIME_SEO;
-}
