@@ -308,6 +308,54 @@ function ChaosVisual() {
 /* ══════════════════════════════════════════
    WAITLIST SECTION
 ══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   DEMO VIDEO
+   The file is about 3 MB and sits far below the fold. With a plain autoplay
+   <video> the browser downloaded it on every home page load. Here the source
+   is attached only when the player is close to the viewport; the 16/9 box is
+   reserved from the start, so nothing shifts when it arrives.
+══════════════════════════════════════════ */
+const DEMO_VIDEO_SRC = '/images/ai-automation-demo.mp4';
+
+function DemoVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={shouldLoad ? DEMO_VIDEO_SRC : undefined}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="none"
+      className="w-full block"
+      style={{ aspectRatio: '16/9', objectFit: 'cover' }}
+    />
+  );
+}
+
 function WaitlistSection({ isDark }: { isDark: boolean }) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -1067,16 +1115,7 @@ export default function Home() {
             style={{
               boxShadow: isDark ? '0 0 0 1px rgba(37,99,235,0.2), 0 40px 80px rgba(0,0,0,0.6)' : '0 0 0 1px rgba(37,99,235,0.12), 0 20px 60px rgba(37,99,235,0.12)',
             }}>
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full block"
-              style={{ aspectRatio: '16/9', objectFit: 'cover' }}
-            >
-              <source src="/images/ai-automation-demo.mp4" type="video/mp4" />
-            </video>
+            <DemoVideo />
             {/* Overlay: corner badge */}
             <div className="absolute top-4 left-4 flex items-center gap-2 backdrop-blur-sm px-3 py-1.5 rounded-xl"
               style={{ background: isDark ? 'rgba(10,11,15,0.8)' : 'rgba(255,255,255,0.85)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(37,99,235,0.15)'}` }}>
