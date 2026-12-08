@@ -9,7 +9,7 @@ const rawPort = process.env.PORT ?? "3000";
 const port = Number(rawPort);
 const basePath = process.env.BASE_PATH ?? "/";
 
-export default defineConfig({
+export default defineConfig(async ({ isSsrBuild }) => ({
   base: basePath,
   plugins: [
     react(),
@@ -58,16 +58,23 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom"],
-          "vendor-motion": ["framer-motion"],
-          "vendor-gsap": ["gsap", "@gsap/react"],
+    // The SSR bundle (scripts/generate-static.ts) is one Node file; the
+    // vendor chunk split only makes sense for the browser build.
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            manualChunks: {
+              "vendor-react": ["react", "react-dom"],
+              "vendor-motion": ["framer-motion"],
+              "vendor-gsap": ["gsap", "@gsap/react"],
+            },
+          },
         },
-      },
-    },
   },
+  // Bundle every dependency into the build-time SSR file so prerendering does
+  // not depend on how each package ships its CommonJS / ESM entry points.
+  ssr: { noExternal: true },
   server: {
     port,
     host: "0.0.0.0",
@@ -82,4 +89,4 @@ export default defineConfig({
     host: "0.0.0.0",
     allowedHosts: true,
   },
-});
+}));

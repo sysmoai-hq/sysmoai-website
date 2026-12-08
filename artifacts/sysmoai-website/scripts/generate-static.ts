@@ -3,14 +3,21 @@
  * <title>, <meta>, canonical, OG, and JSON-LD tags baked in, so crawlers
  * that fetch any URL see page-specific meta — not the generic SPA shell.
  *
+ * Each file also carries the page's prerendered body (headings, text, links),
+ * rendered at build time from the same React components by the SSR bundle in
+ * dist/server. Crawlers that do not run JavaScript therefore read the real
+ * content. In the browser the app still mounts with createRoot and replaces
+ * this markup; it is a static snapshot, not hydrated.
+ *
  * Also generates an up-to-date sitemap.xml from the same route config.
  *
- * Run: tsx scripts/generate-static.ts  (after vite build)
+ * Run: tsx scripts/generate-static.ts  (after both vite builds, see "build"
+ * in package.json)
  */
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -30,6 +37,21 @@ if (!fs.existsSync(indexPath)) {
   process.exit(1);
 }
 const baseHtml = fs.readFileSync(indexPath, 'utf-8');
+
+const ROOT_PLACEHOLDER = '<div id="root"></div>';
+if (!baseHtml.includes(ROOT_PLACEHOLDER)) {
+  console.error(`ERROR: ${ROOT_PLACEHOLDER} not found in ${indexPath}; cannot prerender page bodies.`);
+  process.exit(1);
+}
+
+const serverEntryPath = path.join(ROOT, 'dist', 'server', 'entry-server.js');
+if (!fs.existsSync(serverEntryPath)) {
+  console.error(
+    `ERROR: ${serverEntryPath} not found. Run "vite build --ssr src/entry-server.tsx --outDir dist/server" first.`,
+  );
+  process.exit(1);
+}
+const { render } = (await import(pathToFileURL(serverEntryPath).href)) as typeof import('../src/entry-server');
 
 // ---------------------------------------------------------------------------
 // 2. Helper: inject page-specific tags into the HTML shell
@@ -104,6 +126,12 @@ function injectIntoHtml(html: string, headContent: string): string {
   return result;
 }
 
+// Put the prerendered markup inside #root. A replacer function is used so
+// that "$" in the content (prices such as $50) is not read as a replace pattern.
+function injectBody(html: string, bodyHtml: string): string {
+  return html.replace(ROOT_PLACEHOLDER, () => `<div id="root">${bodyHtml}</div>`);
+}
+
 // ---------------------------------------------------------------------------
 // 3. Write per-route HTML files
 // ---------------------------------------------------------------------------
@@ -129,7 +157,13 @@ for (const [route, seo] of Object.entries(seoConfig)) {
     seo.schemas ?? [],
   );
 
-  const finalHtml = injectIntoHtml(baseHtml, headContent);
+  const bodyHtml = await render(route);
+  if (!/<h1[\s>]/.test(bodyHtml)) {
+    console.error(`ERROR: prerendered body for ${route} has no <h1>; refusing to write an empty page.`);
+    process.exit(1);
+  }
+
+  const finalHtml = injectBody(injectIntoHtml(baseHtml, headContent), bodyHtml);
   fs.writeFileSync(file, finalHtml, 'utf-8');
   generated++;
 }
