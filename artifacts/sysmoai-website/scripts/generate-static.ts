@@ -36,15 +36,24 @@ if (!fs.existsSync(indexPath)) {
   console.error(`ERROR: ${indexPath} not found. Run "vite build" first.`);
   process.exit(1);
 }
-const baseHtml = fs.readFileSync(indexPath, 'utf-8');
 
+// The "/" route overwrites dist/public/index.html with the prerendered home
+// page, so the untouched shell from vite build is kept beside the SSR bundle.
+// A fresh vite build refreshes the copy; running this script again reuses it.
 const ROOT_PLACEHOLDER = '<div id="root"></div>';
-if (!baseHtml.includes(ROOT_PLACEHOLDER)) {
-  console.error(`ERROR: ${ROOT_PLACEHOLDER} not found in ${indexPath}; cannot prerender page bodies.`);
+const SERVER_DIR = path.join(ROOT, 'dist', 'server');
+const shellPath = path.join(SERVER_DIR, 'shell.html');
+const builtIndexHtml = fs.readFileSync(indexPath, 'utf-8');
+if (builtIndexHtml.includes(ROOT_PLACEHOLDER)) {
+  fs.mkdirSync(SERVER_DIR, { recursive: true });
+  fs.writeFileSync(shellPath, builtIndexHtml, 'utf-8');
+} else if (!fs.existsSync(shellPath)) {
+  console.error(`ERROR: ${ROOT_PLACEHOLDER} not found in ${indexPath} and no saved shell at ${shellPath}. Run "vite build" first.`);
   process.exit(1);
 }
+const baseHtml = fs.readFileSync(shellPath, 'utf-8');
 
-const serverEntryPath = path.join(ROOT, 'dist', 'server', 'entry-server.js');
+const serverEntryPath = path.join(SERVER_DIR, 'entry-server.js');
 if (!fs.existsSync(serverEntryPath)) {
   console.error(
     `ERROR: ${serverEntryPath} not found. Run "vite build --ssr src/entry-server.tsx --outDir dist/server" first.`,
@@ -160,6 +169,11 @@ for (const [route, seo] of Object.entries(seoConfig)) {
   const bodyHtml = await render(route);
   if (!/<h1[\s>]/.test(bodyHtml)) {
     console.error(`ERROR: prerendered body for ${route} has no <h1>; refusing to write an empty page.`);
+    process.exit(1);
+  }
+  // A route in seoConfig with no matching <Route> renders the NotFound screen.
+  if (bodyHtml.includes('data-testid="link-404-home"')) {
+    console.error(`ERROR: ${route} prerendered as the "not found" screen; it has no <Route> in App.tsx.`);
     process.exit(1);
   }
 

@@ -58,6 +58,8 @@ export default defineConfig(async ({ isSsrBuild }) => ({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // public/ (_headers, sitemap.xml, images) belongs only in the browser build.
+    copyPublicDir: !isSsrBuild,
     // The SSR bundle (scripts/generate-static.ts) is one Node file; the
     // vendor chunk split only makes sense for the browser build.
     rollupOptions: isSsrBuild
