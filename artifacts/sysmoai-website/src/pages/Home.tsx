@@ -306,9 +306,6 @@ function ChaosVisual() {
 }
 
 /* ══════════════════════════════════════════
-   WAITLIST SECTION
-══════════════════════════════════════════ */
-/* ══════════════════════════════════════════
    DEMO VIDEO
    The file is about 3 MB and sits far below the fold. With a plain autoplay
    <video> the browser downloaded it on every home page load. Here the source
@@ -356,6 +353,9 @@ function DemoVideo() {
   );
 }
 
+/* ══════════════════════════════════════════
+   WAITLIST SECTION
+══════════════════════════════════════════ */
 function WaitlistSection({ isDark }: { isDark: boolean }) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
