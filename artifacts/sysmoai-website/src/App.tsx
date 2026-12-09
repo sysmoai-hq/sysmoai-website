@@ -90,7 +90,7 @@ function App({ ssrPath }: { ssrPath?: string }) {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <ThemeProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath}>
               <Router />
             </WouterRouter>
             <Toaster />
