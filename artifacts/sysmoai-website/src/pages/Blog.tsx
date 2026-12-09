@@ -61,7 +61,8 @@ function PostCard({ post }: { post: BlogPost }) {
 
 export default function Blog() {
   const { isDark } = useTheme();
-  const searchParams = new URLSearchParams(window.location.search);
+  // No window at build time: the prerendered /blog page shows every group.
+  const searchParams = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
   const initialGroup = searchParams.get('group') || 'all';
   const [activeGroup, setActiveGroup] = useState(initialGroup);
 
