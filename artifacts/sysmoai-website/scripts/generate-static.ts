@@ -185,6 +185,28 @@ for (const [route, seo] of Object.entries(seoConfig)) {
 console.log(`✓ Generated ${generated} static HTML files (${skipped} skipped)`);
 
 // ---------------------------------------------------------------------------
+// 3b. 404.html — served with HTTP status 404 for every URL that has no file
+//     (assets.not_found_handling = "404-page" in wrangler.jsonc). It is the
+//     same app shell, so the SPA still shows its "not found" screen, but the
+//     head says noindex and carries no canonical, Open Graph or JSON-LD tags.
+// ---------------------------------------------------------------------------
+
+const notFoundHead = `  <title>Page not found | SYSmoAI</title>
+  <meta name="description" content="This page does not exist on sysmoai.com." />`;
+
+const robotsTag = /<meta\s+name="robots"[^>]*>/i;
+if (!robotsTag.test(baseHtml)) {
+  console.error('ERROR: no <meta name="robots"> tag in index.html; cannot mark 404.html as noindex.');
+  process.exit(1);
+}
+const notFoundHtml = injectIntoHtml(baseHtml, notFoundHead).replace(
+  robotsTag,
+  '<meta name="robots" content="noindex" />',
+);
+fs.writeFileSync(path.join(DIST, '404.html'), notFoundHtml, 'utf-8');
+console.log('✓ Generated 404.html (noindex)');
+
+// ---------------------------------------------------------------------------
 // 4. Generate dynamic sitemap.xml — URLs derived from seoConfig (not hard-coded)
 // ---------------------------------------------------------------------------
 

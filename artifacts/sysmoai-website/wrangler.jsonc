@@ -10,7 +10,10 @@
   "preview_urls": false,
   "assets": {
     "directory": "./dist/public",
-    "not_found_handling": "single-page-application",
+    // Unknown URLs get dist/public/404.html with a real 404 status. Every
+    // real route has its own HTML file (scripts/generate-static.ts), and old
+    // URLs are 301s in public/_redirects, so no SPA fallback is needed.
+    "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash"
   },
   "routes": [
