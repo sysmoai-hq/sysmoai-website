@@ -84,7 +84,7 @@ function Router() {
   );
 }
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string }) {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
