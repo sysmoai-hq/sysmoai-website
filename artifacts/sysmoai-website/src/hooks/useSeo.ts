@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { getRuntimeSeo, OG_IMAGE, SITE_NAME, TWITTER_HANDLE } from '@/data/seoRuntime';
+import { findRuntimeSeo, OG_IMAGE, SITE_NAME, TWITTER_HANDLE } from '@/data/seoRuntime';
 
 function setMeta(selector: string, content: string): void {
   let el = document.querySelector<HTMLMetaElement>(selector);
@@ -29,8 +29,19 @@ export function useSeo(): void {
   const [location] = useLocation();
 
   useEffect(() => {
-    const seo = getRuntimeSeo(location);
+    const seo = findRuntimeSeo(location);
 
+    if (!seo) {
+      // Not a page of this site (the "not found" screen, or a legacy path that
+      // is about to redirect on the client). Never present it as the home page:
+      // no canonical, and noindex until a known route is reached.
+      document.title = 'Page not found | SYSmoAI';
+      setMeta('meta[name="robots"]', 'noindex');
+      document.querySelector('link[rel="canonical"]')?.remove();
+      return;
+    }
+
+    setMeta('meta[name="robots"]', 'index, follow');
     document.title = seo.title;
 
     setMeta('meta[name="description"]', seo.description);
