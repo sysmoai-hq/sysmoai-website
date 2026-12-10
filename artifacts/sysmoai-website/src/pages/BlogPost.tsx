@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { Clock, ArrowLeft, ArrowRight, Share2, MessageCircle } from 'lucide-react';
 import { blogPosts, groupLabels, articleTypeLabels, type BlogPost } from '@/data/blogPosts';
 import { useTheme } from '@/contexts/ThemeContext';
-import { WA_URLS } from '@/lib/whatsapp';
 import { DirectAnswer } from '@/components/DirectAnswer';
 
 const fadeUp = {
@@ -39,7 +38,7 @@ export default function BlogPostPage() {
   useEffect(() => {
     if (!post) return;
 
-    document.title = `${post.title} | SYSmoAI Blog`;
+    document.title = `${post.title} | SYSmoAI`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', post.metaDescription);
@@ -57,7 +56,7 @@ export default function BlogPostPage() {
         '@type': 'Organization',
         name: 'SYSmoAI',
         url: 'https://sysmoai.com',
-        logo: { '@type': 'ImageObject', url: 'https://sysmoai.com/og-image.png' },
+        logo: { '@type': 'ImageObject', url: 'https://sysmoai.com/favicon.svg' },
       },
       datePublished: post.publishDate,
       dateModified: post.publishDate,
@@ -102,7 +101,7 @@ export default function BlogPostPage() {
   return (
     <div style={{ background: bg, minHeight: '100vh' }}>
       {/* Hero */}
-      <section className="py-14 md:py-20" style={{ background: isDark ? 'rgba(10,11,15,1)' : '#EFF6FF' }}>
+      <section className="pb-14 pt-32 md:pb-20 md:pt-40" style={{ background: isDark ? 'rgba(10,11,15,1)' : '#EFF6FF' }}>
         <div className="max-w-3xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm mb-6 hover:text-blue-500 transition-colors"
@@ -113,7 +112,7 @@ export default function BlogPostPage() {
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
             className="flex items-center gap-2 flex-wrap mb-4">
-            <Link href={`/blog?group=${post.targetGroup}`}
+            <Link href="/blog"
               className="text-xs font-semibold px-2.5 py-1 rounded-full"
               style={{ background: isDark ? 'rgba(59,130,246,0.15)' : '#DBEAFE', color: '#2563EB' }}>
               {groupLabels[post.targetGroup]}
@@ -206,30 +205,16 @@ export default function BlogPostPage() {
             )}
           </div>
 
-          {/* Sidebar CTA */}
+          {/* Sidebar */}
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-4">
-              <div className="rounded-2xl p-5 border" style={{ background: isDark ? 'rgba(37,99,235,0.1)' : '#EFF6FF', borderColor: isDark ? 'rgba(59,130,246,0.2)' : '#BFDBFE' }}>
-                <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#2563EB' }}>
-                  {post.ctaService}
-                </p>
-                <p className="text-lg font-bold mb-1" style={{ color: headingColor }}>{post.ctaPrice}</p>
-                <p className="text-xs mb-4" style={{ color: textColor }}>
-                  Get personalized help building your AI system.
-                </p>
-                <Link href={post.ctaLink}
-                  className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors mb-2">
-                  Learn More
-                </Link>
-                <Link href="/free-ai-audit"
-                  className="block w-full text-center border text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
-                  style={{ borderColor: isDark ? 'rgba(59,130,246,0.4)' : '#93C5FD', color: '#2563EB' }}>
-                  Free AI Audit →
-                </Link>
-              </div>
+              <Link href="/contact"
+                className="block w-full rounded-full bg-ink px-4 py-3 text-center text-sm font-medium text-white hover:bg-brand">
+                Discuss your workflow
+              </Link>
 
               <div className="rounded-2xl p-5 border" style={{ background: cardBg, borderColor }}>
-                <p className="text-xs font-semibold mb-2" style={{ color: headingColor }}>Internal links</p>
+                <p className="text-xs font-semibold mb-2" style={{ color: headingColor }}>Related pages</p>
                 <ul className="space-y-2">
                   {post.internalLinks.map((link, i) => (
                     <li key={i}>
@@ -241,29 +226,16 @@ export default function BlogPostPage() {
                 </ul>
               </div>
 
-              <a href={WA_URLS.general} target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-3 rounded-xl transition-colors">
-                <MessageCircle size={16} /> Ask on WhatsApp
-              </a>
             </div>
           </aside>
         </div>
 
         {/* Mobile CTA */}
-        <div className="mt-12 lg:hidden space-y-3">
-          <Link href={post.ctaLink}
-            className="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-4 rounded-xl transition-colors">
-            {post.ctaService} — {post.ctaPrice}
+        <div className="mt-12 lg:hidden">
+          <Link href="/contact"
+            className="flex items-center justify-center rounded-full bg-ink px-6 py-4 font-medium text-white">
+            Discuss your workflow
           </Link>
-          <Link href="/free-ai-audit"
-            className="flex items-center justify-center border font-semibold px-6 py-4 rounded-xl transition-colors"
-            style={{ borderColor, color: '#2563EB' }}>
-            Book Free AI Audit
-          </Link>
-          <a href={WA_URLS.general} target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-4 rounded-xl transition-colors">
-            <MessageCircle size={18} /> Ask on WhatsApp
-          </a>
         </div>
 
         {/* Related articles */}

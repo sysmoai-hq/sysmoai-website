@@ -1,27 +1,43 @@
-# Audience pages → specific blog group pages (301)
-/for/sme-founders       /for/f-commerce                 301
-/for/sme                /for/f-commerce                 301
-/for/students           /blog?group=students             301
-/for/job-seekers        /blog?group=job-seekers          301
-/for/freelancers        /blog?group=freelancers          301
-/for/researchers        /blog?group=researchers          301
-/for/agencies           /blog?group=agencies             301
-/for/consultants        /blog?group=consultants          301
-/for/creators           /blog?group=creators             301
-/for/corporates         /blog?group=corporates           301
-
-# Demoted service pages → Other Engagements hub (301)
-/services/ai-coaching         /services/other-engagements     301
-/services/group-workshop      /services/other-engagements     301
-/services/notion-os           /services/other-engagements     301
-/services/ai-agent-dev        /services/other-engagements     301
-/services/n8n-automation      /services/other-engagements     301
-/services/corporate-training  /services/other-engagements     301
-/services/custom-ai-system    /services/other-engagements     301
-
-# Dead internal links found in the 2026-12-08 launch audit (301)
-/lead-rescue            /for/f-commerce                 301
-/free-audit             /free-ai-audit                  301
+# Retired URLs after the 2026-12 premium redesign (301). Keep in step with src/data/redirects.ts.
+/services/ai-quick-win                                          /services/build-sprint                  301
+/services/ai-sprint                                             /services/build-sprint                  301
+/services/ai-retainer                                           /services/managed-ai-operations         301
+/services/ai-coaching                                           /services/executive-ai-training         301
+/services/group-workshop                                        /services/executive-ai-training         301
+/services/corporate-training                                    /services/executive-ai-training         301
+/services/ai-agent-dev                                          /services/ai-systems-and-agents         301
+/services/custom-ai-system                                      /services/ai-systems-and-agents         301
+/services/notion-os                                             /services                               301
+/services/n8n-automation                                        /services/build-sprint                  301
+/services/other-engagements                                     /services                               301
+/services/international                                         /services                               301
+/free-ai-audit                                                  /contact                                301
+/free-audit                                                     /contact                                301
+/lead-rescue                                                    /services/build-sprint                  301
+/for/f-commerce                                                 /services                               301
+/for/sme-founders                                               /services                               301
+/for/sme                                                        /services                               301
+/for/students                                                   /services                               301
+/for/job-seekers                                                /services                               301
+/for/freelancers                                                /services                               301
+/for/researchers                                                /services                               301
+/for/agencies                                                   /services                               301
+/for/consultants                                                /services                               301
+/for/creators                                                   /services                               301
+/for/corporates                                                 /services/executive-ai-training         301
+/proof                                                          /approach                               301
+/results                                                        /approach                               301
+/answers                                                        /faq                                    301
+/answers/*                                                      /faq                                    301
+/blog/consultants-transformation-solo-vs-boutique-ai-2026       /blog                                   301
+/blog/corporates-transformation-15000-hours-saved-2026          /blog                                   301
+/blog/creators-transformation-50-to-15-hours-ai-2026            /blog                                   301
+/blog/f-commerce-transformation-50-to-200-orders-2026           /blog                                   301
+/blog/job-seekers-transformation-200-rejections-3-offers-2026   /blog                                   301
+/blog/researchers-transformation-4-papers-year-ai-2026          /blog                                   301
+/blog/students-transformation-physics-ai-system-2026            /blog                                   301
+/blog/ai-freelance-income-system-2026                           /blog                                   301
+/blog/ai-sme-business-automation-2026                           /blog                                   301
 
 # There is no SPA fallback. Every real route has its own HTML file, and
 # assets.not_found_handling = "404-page" in wrangler.jsonc serves 404.html

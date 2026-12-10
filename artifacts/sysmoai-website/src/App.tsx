@@ -8,43 +8,28 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFAB } from "@/components/WhatsAppFAB";
-import { CookieConsent } from "@/components/CookieConsent";
-import StickyCTA from "@/components/StickyCTA";
 import { RedirectTo } from "@/components/RedirectTo";
+import { OFFERS } from "@/data/offers";
+import { RETIRED_ROUTES } from "@/data/redirects";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 
 const Services = lazy(() => import("@/pages/Services"));
+const ServiceDetail = lazy(() => import("@/pages/services/ServiceDetail"));
+const Approach = lazy(() => import("@/pages/Approach"));
+const Pricing = lazy(() => import("@/pages/Pricing"));
 const About = lazy(() => import("@/pages/About"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const FAQ = lazy(() => import("@/pages/FAQ"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
-const Pricing = lazy(() => import("@/pages/Pricing"));
-const Proof = lazy(() => import("@/pages/Proof"));
-const FAQ = lazy(() => import("@/pages/FAQ"));
 const PrivacyPolicy = lazy(() => import("@/pages/legal/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/pages/legal/TermsOfService"));
 const RefundPolicy = lazy(() => import("@/pages/legal/RefundPolicy"));
-const AnswersList = lazy(() => import("@/pages/answers/AnswersList"));
-const AnswerPost = lazy(() => import("@/pages/answers/AnswerPost"));
-const FreeAudit = lazy(() => import("@/pages/FreeAudit"));
-
-// Anchor services
-const ServiceAISprint = lazy(() => import("@/pages/services/AISprint"));
-const ServiceAIRetainer = lazy(() => import("@/pages/services/AIRetainer"));
-const ServiceAIQuickWin = lazy(() => import("@/pages/services/AIQuickWin"));
-const ServiceInternational = lazy(() => import("@/pages/services/International"));
-const ServiceOtherEngagements = lazy(() => import("@/pages/services/OtherEngagements"));
-
-// Primary audience page
-const ForFCommerce = lazy(() => import("@/pages/for/FCommerce"));
 
 const queryClient = new QueryClient();
 
-const Fallback = () => (
-  <div className="min-h-[60vh] flex items-center justify-center text-sm text-slate-500">Loading…</div>
-);
+const Fallback = () => <div className="min-h-screen bg-night" aria-busy="true" />;
 
 function SeoHead() {
   useSeo();
@@ -69,91 +54,24 @@ function Router() {
         <Suspense fallback={<Fallback />}>
           <Switch>
             <Route path="/" component={Home} />
-
-            {/* Services */}
             <Route path="/services" component={Services} />
-            <Route path="/services/ai-sprint" component={ServiceAISprint} />
-            <Route path="/services/ai-retainer" component={ServiceAIRetainer} />
-            <Route path="/services/ai-quick-win" component={ServiceAIQuickWin} />
-            <Route path="/services/international" component={ServiceInternational} />
-            <Route path="/services/other-engagements" component={ServiceOtherEngagements} />
-
-            {/* Legacy service slugs → Other Engagements hub */}
-            <Route path="/services/ai-coaching">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/group-workshop">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/notion-os">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/ai-agent-dev">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/n8n-automation">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/corporate-training">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-            <Route path="/services/custom-ai-system">
-              <RedirectTo to="/services/other-engagements" />
-            </Route>
-
-            {/* Primary audience page */}
-            <Route path="/for/f-commerce" component={ForFCommerce} />
-
-            {/* Demoted audience pages → blog or wedge */}
-            <Route path="/for/sme-founders">
-              <RedirectTo to="/for/f-commerce" />
-            </Route>
-            <Route path="/for/sme">
-              <RedirectTo to="/for/f-commerce" />
-            </Route>
-            <Route path="/lead-rescue">
-              <RedirectTo to="/for/f-commerce" />
-            </Route>
-            <Route path="/free-audit">
-              <RedirectTo to="/free-ai-audit" />
-            </Route>
-            <Route path="/for/students">
-              <RedirectTo to="/blog?group=students" />
-            </Route>
-            <Route path="/for/job-seekers">
-              <RedirectTo to="/blog?group=job-seekers" />
-            </Route>
-            <Route path="/for/freelancers">
-              <RedirectTo to="/blog?group=freelancers" />
-            </Route>
-            <Route path="/for/researchers">
-              <RedirectTo to="/blog?group=researchers" />
-            </Route>
-            <Route path="/for/agencies">
-              <RedirectTo to="/blog?group=agencies" />
-            </Route>
-            <Route path="/for/consultants">
-              <RedirectTo to="/blog?group=consultants" />
-            </Route>
-            <Route path="/for/creators">
-              <RedirectTo to="/blog?group=creators" />
-            </Route>
-            <Route path="/for/corporates">
-              <RedirectTo to="/blog?group=corporates" />
-            </Route>
-
-            {/* Core pages */}
-            <Route path="/about" component={About} />
+            {OFFERS.map((o) => (
+              <Route key={o.slug} path={`/services/${o.slug}`}>
+                <ServiceDetail slug={o.slug} />
+              </Route>
+            ))}
+            {RETIRED_ROUTES.map(([from, to]) => (
+              <Route key={from} path={from}>
+                <RedirectTo to={to} />
+              </Route>
+            ))}
+            <Route path="/approach" component={Approach} />
             <Route path="/pricing" component={Pricing} />
-            <Route path="/proof" component={Proof} />
-            <Route path="/results" component={Proof} />
+            <Route path="/about" component={About} />
+            <Route path="/contact" component={Contact} />
             <Route path="/faq" component={FAQ} />
             <Route path="/blog" component={Blog} />
             <Route path="/blog/:slug" component={BlogPost} />
-            <Route path="/answers" component={AnswersList} />
-            <Route path="/answers/:slug" component={AnswerPost} />
-            <Route path="/contact" component={Contact} />
-            <Route path="/free-ai-audit" component={FreeAudit} />
             <Route path="/privacy-policy" component={PrivacyPolicy} />
             <Route path="/terms-of-service" component={TermsOfService} />
             <Route path="/refund-policy" component={RefundPolicy} />
@@ -162,9 +80,6 @@ function Router() {
         </Suspense>
       </main>
       <Footer />
-      <WhatsAppFAB />
-      <StickyCTA />
-      <CookieConsent />
     </div>
   );
 }
@@ -172,16 +87,16 @@ function Router() {
 function App({ ssrPath }: { ssrPath?: string }) {
   return (
     <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <ThemeProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath}>
-            <Router />
-          </WouterRouter>
-          <Toaster />
-        </ThemeProvider>
-      </TooltipProvider>
-    </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <ThemeProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath}>
+              <Router />
+            </WouterRouter>
+            <Toaster />
+          </ThemeProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }
