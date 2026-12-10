@@ -1,5 +1,5 @@
 import { ClosingCta, Eyebrow, H2, PageHero, Section, TextLink } from '@/components/site/ui';
-import { CAPABILITIES, OFFERS } from '@/data/offers';
+import { CAPABILITIES, OFFERS, SOLUTIONS } from '@/data/offers';
 
 export default function Services() {
   return (
@@ -45,6 +45,21 @@ export default function Services() {
               <h3 className="font-display text-lg font-semibold">{c.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{c.body}</p>
             </div>
+          ))}
+        </div>
+      </Section>
+      <Section tone="white">
+        <Eyebrow>By tool</Eyebrow>
+        <H2 className="max-w-2xl">Looking for a specific platform?</H2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {SOLUTIONS.map((s) => (
+            <article key={s.slug} className="rounded-2xl border border-ink/10 bg-paper p-8">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">{s.name}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{s.short}</p>
+              <div className="mt-6">
+                <TextLink href={`/services/${s.slug}`}>See scope and deliverables</TextLink>
+              </div>
+            </article>
           ))}
         </div>
       </Section>

@@ -7,6 +7,7 @@
 - AI Systems & Agents: https://sysmoai.com/services/ai-systems-and-agents
 - Managed AI Operations: https://sysmoai.com/services/managed-ai-operations
 - Executive & Team AI Training: https://sysmoai.com/services/executive-ai-training
+- n8n Workflow Automation (delivered as a Build Sprint): https://sysmoai.com/services/n8n-automation
 
 ## How we work
 Fixed scope in a written proposal. Human approval where it matters. Clients own accounts and systems. No published client results without written consent. Pricing is quoted per scope.

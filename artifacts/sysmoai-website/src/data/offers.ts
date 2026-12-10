@@ -260,7 +260,76 @@ export const OFFERS: Offer[] = [
   },
 ];
 
-export const offerBySlug = (slug: string) => OFFERS.find((o) => o.slug === slug);
+/**
+ * Solution pages: the same engagements seen from one tool or use case that
+ * people search for by name. Each has its own URL under /services/, but they
+ * are not extra catalogue entries, so they stay out of the numbered lists
+ * (home, pricing, footer, contact form) that read OFFERS.
+ */
+export const SOLUTIONS: Offer[] = [
+  {
+    slug: 'n8n-automation',
+    number: 'Solution',
+    name: 'n8n Workflow Automation',
+    short: 'n8n workflows designed, built, tested and handed over: in your own n8n account, to a written acceptance test.',
+    headline: 'n8n automation, built to a written acceptance test.',
+    summary:
+      'We design, build and test workflows in n8n: connecting your CRM, inbox, spreadsheets, forms and AI models so routine work moves without copy and paste. Everything runs in your own n8n workspace, on n8n Cloud or self-hosted, and is handed over with documentation your team can follow.',
+    forWhom: [
+      'Teams that have chosen n8n, or are comparing it with Make or Zapier, and want the first workflows built properly',
+      'Companies with n8n workflows that fail silently, are hard to change, or that only one person understands',
+      'Operations leaders who want AI steps (drafting, classifying, extracting) inside a workflow with human approval',
+    ],
+    outcomes: [
+      'Working n8n workflows in your account, passing the acceptance test agreed at the start',
+      'Error handling and alerts, so a failed run is seen and not discovered weeks later',
+      'Documentation and a handover session, so your team can run and change the workflows',
+    ],
+    deliverables: [
+      'Workflow design and written acceptance test, signed off before build',
+      'The n8n workflows themselves: triggers, nodes, credentials set up in your workspace, and AI steps where they help',
+      'Error workflow and failure alerts to a channel your team already watches',
+      'Test record against the acceptance criteria, using your real examples',
+      'Runbook, recorded walkthrough and a live handover session',
+    ],
+    process: [
+      { step: 'Scope', detail: 'We agree the workflow, the systems it touches, and what "working" means in measurable terms.' },
+      { step: 'Build', detail: 'We build in your n8n workspace in short cycles and show progress on real cases.' },
+      { step: 'Test', detail: 'We run the acceptance test with your team, including failure cases, and fix what fails.' },
+      { step: 'Handover', detail: 'Documentation, training and ownership of every workflow and credential.' },
+    ],
+    notIncluded: [
+      'n8n Cloud subscription, server hosting, API and model usage costs, which are billed to you directly',
+      'Unofficial integrations or scraping that break a platform’s terms',
+      'Messages to customers sent without a person approving them first, unless you decide otherwise in writing',
+    ],
+    timeline: 'Typically two to six weeks from signed scope, depending on the number of systems involved.',
+    commercial: 'Delivered as a Build Sprint: fixed price for a fixed scope, set out in the proposal.',
+    faq: [
+      {
+        q: 'n8n Cloud or self-hosted: which should we use?',
+        a: 'It depends on your data rules and who will maintain it. n8n Cloud means no server to look after; self-hosting keeps data on infrastructure you control but needs someone to patch and back it up. We set out the trade-off in the design and build on whichever you choose.',
+      },
+      {
+        q: 'Can you fix or take over workflows we already have?',
+        a: 'Yes. We start with a review of what exists. If a workflow needs to be rebuilt to be reliable, we say so before taking it on.',
+      },
+      {
+        q: 'Is n8n always the right tool?',
+        a: 'No. For some teams Make, Zapier or a feature already in your CRM is simpler and cheaper to run. If that is the case, we will tell you. An AI Workflow Assessment compares the options when the choice is unclear.',
+      },
+      {
+        q: 'Are you affiliated with n8n?',
+        a: 'No. SYSmoAI is an independent studio. n8n is a trademark of its owner; we build on the platform for clients.',
+      },
+    ],
+  },
+];
+
+/** Every page under /services/: catalogue offers plus solution pages. */
+export const SERVICE_PAGES: Offer[] = [...OFFERS, ...SOLUTIONS];
+
+export const offerBySlug = (slug: string) => SERVICE_PAGES.find((o) => o.slug === slug);
 
 export const PRINCIPLES = [
   {
