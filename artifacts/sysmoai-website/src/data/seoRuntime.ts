@@ -49,7 +49,8 @@ export const runtimeSeoConfig: Record<string, RuntimeSeo> = Object.fromEntries([
   }),
 ]);
 
-export function getRuntimeSeo(location: string): RuntimeSeo {
+/** SEO for a known route, or undefined when the path is not a page of this site. */
+export function findRuntimeSeo(location: string): RuntimeSeo | undefined {
   const path = location.split('?')[0].replace(/\/$/, '') || '/';
   const known = runtimeSeoConfig[path];
   if (known) return known;
@@ -62,5 +63,6 @@ export function getRuntimeSeo(location: string): RuntimeSeo {
       };
     }
   }
-  return page('/', 'Page not found | SYSmoAI', 'The page you were looking for is not here.');
+  return undefined;
 }
+
