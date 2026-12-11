@@ -3,6 +3,8 @@ import { blogPosts } from './blogPosts';
 import { OFFERS } from './offers';
 import { runtimeSeoConfig, SITE_URL, OG_IMAGE } from './seoRuntime';
 
+import { trimDescription } from './blogMetaRule';
+
 export { SITE_URL, OG_IMAGE };
 
 export interface SeoSchema {
@@ -73,7 +75,7 @@ const blogRoutes: Record<string, RouteSeo> = Object.fromEntries(
       path,
       {
         title: `${post.title} | SYSmoAI`,
-        description: post.metaDescription,
+        description: trimDescription(post.metaDescription),
         canonical: `${SITE_URL}${path}`,
         ogType: 'article',
         schemas: [

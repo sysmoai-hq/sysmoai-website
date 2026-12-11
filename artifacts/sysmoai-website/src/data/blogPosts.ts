@@ -1167,8 +1167,8 @@ export interface FAQ {
     },
   {
       slug: 'freelancers-system-reveal-ai-freelance-os-2026',
-      title: `All Automated`,
-      headline: `All Automated`,
+      title: `The AI Freelance OS: Proposals, Clients and Delivery in One System`,
+      headline: `The AI Freelance OS: Proposals, Clients and Delivery in One System`,
       targetGroup: 'freelancers',
       articleType: 'system-reveal',
       metaDescription: `You're juggling 5 clients across 3 WhatsApp groups, 2 email threads, and a spreadsheet you haven't updated in weeks. A new client inquiry just came in, but`,
@@ -1176,7 +1176,7 @@ export interface FAQ {
       author: 'Emon Hossain',
       publishDate: '2026-04-16',
       readTime: '13 min read',
-      heroImageAlt: `All Automated`,
+      heroImageAlt: `The AI Freelance OS: Proposals, Clients and Delivery in One System`,
       content: `<p>You're juggling 5 clients across 3 WhatsApp groups, 2 email threads, and a spreadsheet you haven't updated in weeks. A new client inquiry just came in, but you can't write a proposal right now because you're behind on a delivery. By the time you respond tomorrow, they've hired someone else.</p>
 
 <p>This is the freelancer's trap: <strong>the better you get at your craft, the worse you get at managing your business.</strong></p>
@@ -4626,8 +4626,8 @@ After automation: 10 minutes review × 8 clients = 80 minutes/month on reporting
     },
   {
       slug: 'agencies-system-reveal-ai-agency-stack-2026',
-      title: `All Automated`,
-      headline: `All Automated`,
+      title: `The AI Agency Stack: Proposals, Reports and Briefs in One System`,
+      headline: `The AI Agency Stack: Proposals, Reports and Briefs in One System`,
       targetGroup: 'agencies',
       articleType: 'system-reveal',
       metaDescription: `A mid-size digital agency in Gulshan runs 14 active clients. They have 8 team members. Without AI, 14 clients at this size would require at least 20 people`,
@@ -4635,7 +4635,7 @@ After automation: 10 minutes review × 8 clients = 80 minutes/month on reporting
       author: 'Emon Hossain',
       publishDate: '2026-04-16',
       readTime: '13 min read',
-      heroImageAlt: `All Automated`,
+      heroImageAlt: `The AI Agency Stack: Proposals, Reports and Briefs in One System`,
       content: `<p>A mid-size digital agency in Gulshan runs 14 active clients. They have 8 team members. Without AI, 14 clients at this size would require at least 20 people. The math doesn't work — until you see the system.</p>
 
 <p>Their AI stack handles proposals, reports, project briefs, social content calendars, and client communication summaries automatically. The 8 humans focus on strategy, relationships, and creative direction. Everything else runs on rails.</p>
