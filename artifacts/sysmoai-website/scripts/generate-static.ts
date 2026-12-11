@@ -26,6 +26,18 @@ const DIST = path.join(ROOT, 'dist', 'public');
 // tsx resolves .js → .ts automatically in Node ESM mode
 const { seoConfig } = (await import('../src/data/seo.js')) as typeof import('../src/data/seo');
 const { blogPosts } = (await import('../src/data/blogPosts.js')) as typeof import('../src/data/blogPosts');
+const { blogPostsMeta } = (await import('../src/data/blogMeta.js')) as typeof import('../src/data/blogMeta');
+const { toBlogMeta } = (await import('../src/data/blogMetaRule.js')) as typeof import('../src/data/blogMetaRule');
+
+// ---------------------------------------------------------------------------
+// 0. blogMeta.ts (what the browser uses for titles and descriptions) must
+//    match blogPosts.ts, or a page's tags change once JavaScript runs.
+// ---------------------------------------------------------------------------
+
+if (JSON.stringify(blogPostsMeta) !== JSON.stringify(blogPosts.map(toBlogMeta))) {
+  console.error('ERROR: src/data/blogMeta.ts is out of date with blogPosts.ts. Run "pnpm run sync:blog-meta".');
+  process.exit(1);
+}
 
 // ---------------------------------------------------------------------------
 // 1. Read the base index.html produced by vite build
