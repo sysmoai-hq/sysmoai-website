@@ -19,7 +19,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     slug: "corporates-wake-up-team-ai-untrained-2026",
     title: "78% of Your Team Uses AI. Only 12% Know How to Use It Properly.",
-    metaDescription: "Your team is already using AI. 78% of them. They're pasting client data into ChatGPT.…",
+    metaDescription: "Your team is already using AI. 78% of them. They're pasting client data into ChatGPT.",
     publishDate: "2026-04-16",
     author: "Emon Hossain",
   },
@@ -75,7 +75,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     slug: "freelancers-future-shock-10-dollar-extinct-2027",
     title: "By 2027, $10/hr Freelancers Won't Exist. Here's Who Survives.",
-    metaDescription: "Open Fiverr right now. Search for \"blog writing.\" You'll find 50,000+ freelancers offering 1,000-word articles for $5-10. Scroll through the first page.…",
+    metaDescription: "Open Fiverr right now. Search for \"blog writing.\" You'll find 50,000+ freelancers offering 1,000-word articles for $5-10. Scroll through the first page.",
     publishDate: "2026-04-16",
     author: "Emon Hossain",
   },
@@ -124,7 +124,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     slug: "job-seekers-future-shock-ai-skills-hiring-2027",
     title: "By 2027, Companies Will Only Interview Candidates With AI Skills. Are You Ready?",
-    metaDescription: "It's December 2027. You're scrolling through job postings on bdjobs.com. Every single one has a line you've never seen before: \"AI proficiency required.…",
+    metaDescription: "It's December 2027. You're scrolling through job postings on bdjobs.com. Every single one has a line you've never seen before: \"AI proficiency required.",
     publishDate: "2026-04-16",
     author: "Emon Hossain",
   },
@@ -180,7 +180,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     slug: "sme-founders-system-reveal-ai-business-os-2026",
     title: "The AI Business OS: WhatsApp + CRM + Dashboard in One System",
-    metaDescription: "Most SME founders run their business from WhatsApp. Orders come in as messages. Inventory is tracked in their head. Revenue numbers are \"roughly\" known.…",
+    metaDescription: "Most SME founders run their business from WhatsApp. Orders come in as messages. Inventory is tracked in their head. Revenue numbers are \"roughly\" known.",
     publishDate: "2026-04-16",
     author: "Emon Hossain",
   },
@@ -229,14 +229,14 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     slug: "ai-study-system-students-2026",
     title: "Your Classmate Is Getting A+ Using AI Systems You Don't Know Exist",
-    metaDescription: "It's 11 PM. You've been staring at the same thermodynamics chapter for 4 hours. You can't explain a single concept without looking at the textbook.…",
+    metaDescription: "It's 11 PM. You've been staring at the same thermodynamics chapter for 4 hours. You can't explain a single concept without looking at the textbook.",
     publishDate: "2026-04-10",
     author: "Emon Hossain",
   },
   {
     slug: "ai-corporate-training-teams-2026",
     title: "Your Team Is Already Using AI. The Question Is Whether They're Doing It Right.",
-    metaDescription: "78% of your team is already using AI. They're pasting client data into ChatGPT. Writing emails with it. Generating reports. Summarizing meetings.…",
+    metaDescription: "78% of your team is already using AI. They're pasting client data into ChatGPT. Writing emails with it. Generating reports. Summarizing meetings.",
     publishDate: "2026-04-10",
     author: "Emon Hossain",
   },

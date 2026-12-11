@@ -1,4 +1,5 @@
 import { Link } from 'wouter';
+import { trimDescription } from '@/data/blogMetaRule';
 import { motion } from 'framer-motion';
 import { Clock, ArrowRight } from 'lucide-react';
 import { blogPosts, groupLabels, articleTypeLabels, type BlogPost } from '@/data/blogPosts';
@@ -37,7 +38,7 @@ function PostCard({ post }: { post: BlogPost }) {
             {post.title}
           </h2>
           <p className="text-sm line-clamp-2 mb-4" style={{ color: isDark ? '#64748B' : '#64748B' }}>
-            {post.metaDescription}
+            {trimDescription(post.metaDescription)}
           </p>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs" style={{ color: isDark ? '#475569' : '#94A3B8' }}>
