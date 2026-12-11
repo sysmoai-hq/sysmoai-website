@@ -1,5 +1,5 @@
 import { blogPostsMeta } from './blogMeta';
-import { OFFERS } from './offers';
+import { SERVICE_PAGES } from './offers';
 
 export const SITE_URL = 'https://sysmoai.com';
 export const OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
@@ -43,7 +43,7 @@ const pages: [path: string, title: string, description: string][] = [
 
 export const runtimeSeoConfig: Record<string, RuntimeSeo> = Object.fromEntries([
   ...pages.map(([p, t, d]) => [p, page(p, t, d)] as const),
-  ...OFFERS.map((o) => {
+  ...SERVICE_PAGES.map((o) => {
     const path = `/services/${o.slug}`;
     return [path, page(path, `${o.name} | SYSmoAI`, o.short)] as const;
   }),

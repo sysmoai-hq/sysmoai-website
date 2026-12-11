@@ -12,7 +12,6 @@ export const RETIRED_ROUTES: [from: string, to: string][] = [
   ['/services/ai-agent-dev', '/services/ai-systems-and-agents'],
   ['/services/custom-ai-system', '/services/ai-systems-and-agents'],
   ['/services/notion-os', '/services'],
-  ['/services/n8n-automation', '/services/build-sprint'],
   ['/services/other-engagements', '/services'],
   ['/services/international', '/services'],
   ['/free-ai-audit', '/contact'],
