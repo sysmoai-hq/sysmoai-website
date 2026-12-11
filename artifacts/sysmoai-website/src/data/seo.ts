@@ -1,8 +1,9 @@
 /** Build-time SEO (static HTML + sitemap). Titles live in seoRuntime.ts. */
 import { blogPosts } from './blogPosts';
-import { trimDescription } from './blogMetaRule';
 import { OFFERS } from './offers';
 import { runtimeSeoConfig, SITE_URL, OG_IMAGE } from './seoRuntime';
+
+import { trimDescription } from './blogMetaRule';
 
 export { SITE_URL, OG_IMAGE };
 
