@@ -93,10 +93,17 @@ export default function ChatWidget({ api }: { api: string }) {
     failed.current = null;
     setChat((c) => ({
       ...c,
-      lines: [...c.lines, { who: 'visitor' as const, text: message }, { who: 'ai' as const, text: answer.reply }].slice(-40),
+      lines: [
+        ...c.lines,
+        { who: 'visitor' as const, text: message },
+        ...answer.replies.map((reply) => ({ who: 'ai' as const, text: reply })),
+      ].slice(-40),
     }));
     setText((t) => (t.trim() === message ? '' : t));
-    setStatus(answer.handover ? `For a person, use the Contact page or write to ${EMAIL}.` : '');
+    // The team cannot write back into this chat, so always show how to reach it.
+    const person = `For a person, use the Contact page or write to ${EMAIL}.`;
+    if (!answer.replies.length) setStatus(`Your message arrived, but the AI has no reply to it. ${person}`);
+    else setStatus(answer.handoff ? person : '');
     input.current?.focus();
   }
 

@@ -2,16 +2,17 @@
  * Talks to the customer-agent engine. Everything that depends on the API's
  * shape is in this file, so a change there is a change here only.
  *
- * POST {api}/web/chat   { business_id, session_id, message_id, text, lang, page }
- *   200 -> { reply, handover, lang }
- * POST {api}/web/erase  { business_id, session_id } -> { ok: true }
+ * POST {api}/web/v1/chat   { business_id, session_id, message_id, text, lang, page }
+ *   200 -> { replies: [plain text], handoff, handoff_reason, lang }
+ *   `replies` is empty for a repeated message, or when a person has the chat.
+ * POST {api}/web/v1/erase  { business_id, session_id } -> { ok: true }
  * No cookies are sent. `lang` is the language of the page, only a hint: the
  * engine answers in the language the visitor writes.
  */
 
 export const BUSINESS_ID = 'sysmoai';
 export const MAX_TEXT = 1000;
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 30_000;
 
 /** The API base URL, or null when the chat must stay off. Off is the default. */
 export function chatApi(enabled?: string, api?: string): string | null {
@@ -55,12 +56,12 @@ interface Outgoing {
   page: string;
 }
 
-/** Resolves to { reply, handover }, or null when no usable answer came back. */
+/** Resolves to { replies, handoff }, or null when the engine did not answer. */
 export async function sendMessage(
   { api, sessionId, messageId, text, page }: Outgoing,
   fetchImpl: typeof fetch = fetch,
-): Promise<{ reply: string; handover: boolean } | null> {
-  const data = await post(api, '/web/chat', {
+): Promise<{ replies: string[]; handoff: boolean } | null> {
+  const data = await post(api, '/web/v1/chat', {
     business_id: BUSINESS_ID,
     session_id: sessionId,
     message_id: messageId,
@@ -68,8 +69,9 @@ export async function sendMessage(
     lang: 'en',
     page,
   }, fetchImpl);
-  if (typeof data?.reply !== 'string' || !data.reply.trim()) return null;
-  return { reply: data.reply, handover: data.handover === true };
+  if (!Array.isArray(data?.replies)) return null;
+  const replies = data.replies.filter((r: unknown) => typeof r === 'string' && r.trim());
+  return { replies, handoff: data.handoff === true };
 }
 
 /** True only when the engine confirms that the chat was deleted. */
@@ -77,7 +79,7 @@ export async function eraseChat(
   { api, sessionId }: Pick<Outgoing, 'api' | 'sessionId'>,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
-  const data = await post(api, '/web/erase', { business_id: BUSINESS_ID, session_id: sessionId }, fetchImpl);
+  const data = await post(api, '/web/v1/erase', { business_id: BUSINESS_ID, session_id: sessionId }, fetchImpl);
   return data?.ok === true;
 }
 
