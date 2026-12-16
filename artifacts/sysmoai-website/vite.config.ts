@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import fs from "fs";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import { chatApi } from "./src/chat/client";
 
 const rawPort = process.env.PORT ?? "3000";
 const port = Number(rawPort);
@@ -15,6 +16,21 @@ export default defineConfig(async ({ isSsrBuild }) => ({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    {
+      // The Content-Security-Policy in public/_headers blocks the AI chat's
+      // API. When the chat is on, allow that one origin in the built copy.
+      name: "ai-chat-csp",
+      apply: "build",
+      closeBundle() {
+        const api = chatApi(process.env.VITE_AI_CHAT_ENABLED, process.env.VITE_AI_CHAT_API);
+        if (!api || isSsrBuild) return;
+        const file = path.resolve(import.meta.dirname, "dist/public/_headers");
+        const before = fs.readFileSync(file, "utf8");
+        const after = before.replace("connect-src 'self'", `connect-src 'self' ${new URL(api).origin}`);
+        if (after === before) throw new Error("ai-chat-csp: connect-src not found in _headers");
+        fs.writeFileSync(file, after);
+      },
+    },
     {
       name: "serve-route-specific-html",
       configurePreviewServer(server) {
