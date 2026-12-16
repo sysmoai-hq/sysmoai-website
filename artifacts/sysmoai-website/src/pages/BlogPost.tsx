@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, useParams } from 'wouter';
 import { motion } from 'framer-motion';
 import { Clock, ArrowLeft, ArrowRight, Share2, MessageCircle } from 'lucide-react';
@@ -12,65 +12,13 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
 };
 
-function injectSchema(type: 'Article' | 'FAQPage', data: object) {
-  const id = `schema-${type.toLowerCase()}`;
-  let el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement('script');
-    el.id = id;
-    (el as HTMLScriptElement).type = 'application/ld+json';
-    document.head.appendChild(el);
-  }
-  el.textContent = JSON.stringify(data);
-}
-
-function removeSchemas() {
-  ['schema-article', 'schema-faqpage'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.remove();
-  });
-}
-
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { isDark } = useTheme();
   const post = blogPosts.find(p => p.slug === slug);
 
-  useEffect(() => {
-    if (!post) return;
-
-    // Title, description and canonical come from useSeo (seoRuntime.ts), the
-    // same source as the static HTML. Only the JSON-LD is added here.
-    injectSchema('Article', {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: post.headline,
-      description: trimDescription(post.metaDescription),
-      author: { '@type': 'Person', name: post.author, url: 'https://sysmoai.com/about' },
-      publisher: {
-        '@type': 'Organization',
-        name: 'SYSmoAI',
-        url: 'https://sysmoai.com',
-        logo: { '@type': 'ImageObject', url: 'https://sysmoai.com/favicon.svg' },
-      },
-      datePublished: post.publishDate,
-      dateModified: post.publishDate,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': `https://sysmoai.com/blog/${post.slug}` },
-      keywords: post.metaKeywords.join(', '),
-    });
-
-    injectSchema('FAQPage', {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: post.faq.map(item => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    });
-
-    return () => removeSchemas();
-  }, [post]);
+  // JSON-LD (Article, FAQPage, BreadcrumbList) is baked into the static HTML by
+  // src/data/seo.ts; adding it again here would duplicate it once JavaScript runs.
 
   const bg = isDark ? '#0A0B0F' : '#F8FAFF';
   const headingColor = isDark ? '#F1F5F9' : '#0A0B0F';
@@ -83,7 +31,7 @@ export default function BlogPostPage() {
       <div className="min-h-screen flex flex-col items-center justify-center gap-4" style={{ background: bg }}>
         <h1 className="text-2xl font-bold" style={{ color: headingColor }}>Article not found</h1>
         <Link href="/blog" className="text-blue-500 hover:underline flex items-center gap-1">
-          <ArrowLeft size={16} /> Back to Blog
+          <ArrowLeft size={16} /> Back to Guides
         </Link>
       </div>
     );
@@ -101,7 +49,7 @@ export default function BlogPostPage() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm mb-6 hover:text-blue-500 transition-colors"
               style={{ color: textColor }}>
-              <ArrowLeft size={14} /> Back to Blog
+              <ArrowLeft size={14} /> Back to Guides
             </Link>
           </motion.div>
 

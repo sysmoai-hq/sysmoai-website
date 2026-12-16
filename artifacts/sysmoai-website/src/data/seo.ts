@@ -1,7 +1,7 @@
 /** Build-time SEO (static HTML + sitemap). Titles live in seoRuntime.ts. */
 import { blogPosts } from './blogPosts';
 import { SERVICE_PAGES } from './offers';
-import { runtimeSeoConfig, SITE_URL, OG_IMAGE } from './seoRuntime';
+import { runtimeSeoConfig, SITE_URL, OG_IMAGE, blogTitle } from './seoRuntime';
 
 import { trimDescription } from './blogMetaRule';
 
@@ -39,10 +39,32 @@ export const ORG_SCHEMA: SeoSchema = {
   areaServed: 'Worldwide',
 };
 
+const WEBSITE_SCHEMA: SeoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SYSmoAI',
+  url: `${SITE_URL}/`,
+  publisher: { '@type': 'ProfessionalService', name: 'SYSmoAI', url: SITE_URL },
+};
+
+function breadcrumbs(items: [name: string, path: string][]): SeoSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: `${SITE_URL}${path}`,
+    })),
+  };
+}
+
 const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
   Object.entries(runtimeSeoConfig).map(([path, seo]) => {
     const offer = SERVICE_PAGES.find((o) => path === `/services/${o.slug}`);
     const schemas: SeoSchema[] = [ORG_SCHEMA];
+    if (path === '/') schemas.push(WEBSITE_SCHEMA);
     if (offer) {
       schemas.push(
         {
@@ -52,6 +74,7 @@ const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
           description: offer.summary,
           url: seo.canonical,
           provider: { '@type': 'ProfessionalService', name: 'SYSmoAI', url: SITE_URL },
+          areaServed: 'Worldwide',
         },
         {
           '@context': 'https://schema.org',
@@ -62,6 +85,7 @@ const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
             acceptedAnswer: { '@type': 'Answer', text: f.a },
           })),
         },
+        breadcrumbs([['Home', '/'], ['Services', '/services'], [offer.name, `/services/${offer.slug}`]]),
       );
     }
     return [path, { ...seo, schemas }];
@@ -74,7 +98,7 @@ const blogRoutes: Record<string, RouteSeo> = Object.fromEntries(
     return [
       path,
       {
-        title: `${post.title} | SYSmoAI`,
+        title: blogTitle(post.title),
         description: trimDescription(post.metaDescription),
         canonical: `${SITE_URL}${path}`,
         ogType: 'article',
@@ -84,10 +108,26 @@ const blogRoutes: Record<string, RouteSeo> = Object.fromEntries(
             '@type': 'Article',
             headline: post.headline,
             datePublished: post.publishDate,
-            author: { '@type': 'Person', name: post.author },
-            publisher: { '@type': 'Organization', name: 'SYSmoAI', url: SITE_URL },
+            author: { '@type': 'Person', name: post.author, url: `${SITE_URL}/about` },
+            keywords: post.metaKeywords.join(', '),
+            dateModified: post.publishDate,
+            image: OG_IMAGE,
+            description: trimDescription(post.metaDescription),
+            publisher: { '@type': 'Organization', name: 'SYSmoAI', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.svg` } },
             mainEntityOfPage: `${SITE_URL}${path}`,
           },
+          ...(post.faq.length
+            ? [{
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: post.faq.map((f) => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                })),
+              }]
+            : []),
+          breadcrumbs([['Home', '/'], ['Guides', '/blog'], [post.title, path]]),
         ],
       },
     ];

@@ -58,16 +58,31 @@ function PostCard({ post }: { post: BlogPost }) {
 }
 
 export default function Blog() {
+  const guides = blogPosts.filter((p) => p.articleType === 'guide');
+  const archive = blogPosts.filter((p) => p.articleType !== 'guide');
   return (
     <>
       <PageHero
-        eyebrow="Archive"
-        title="Earlier notes."
-        lead="Articles written for an earlier stage of SYSmoAI. Some describe offers and tools that have since changed."
+        eyebrow="Guides"
+        title="Practical AI guides for business teams."
+        lead="Plain-language guides on assessing, building and running AI workflows: what to check, what to avoid and how to decide."
       />
       <section className="bg-paper py-16">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
-          {blogPosts.map((post) => (
+          {guides.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+      </section>
+      <section className="bg-paper pb-20">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em]">Earlier notes</h2>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
+            Articles written for an earlier stage of SYSmoAI. Some describe offers and tools that have since changed.
+          </p>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-[1200px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
+          {archive.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
         </div>

@@ -10,6 +10,7 @@ const COMPANY = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/blog', label: 'Guides' },
 ];
 
 const LEGAL = [
