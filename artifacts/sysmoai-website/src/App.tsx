@@ -9,7 +9,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RedirectTo } from "@/components/RedirectTo";
-import { OFFERS } from "@/data/offers";
+import { SERVICE_PAGES } from "@/data/offers";
 import { RETIRED_ROUTES } from "@/data/redirects";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
@@ -55,7 +55,7 @@ function Router() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/services" component={Services} />
-            {OFFERS.map((o) => (
+            {SERVICE_PAGES.map((o) => (
               <Route key={o.slug} path={`/services/${o.slug}`}>
                 <ServiceDetail slug={o.slug} />
               </Route>

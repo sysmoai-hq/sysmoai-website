@@ -1,6 +1,6 @@
 /** Build-time SEO (static HTML + sitemap). Titles live in seoRuntime.ts. */
 import { blogPosts } from './blogPosts';
-import { OFFERS } from './offers';
+import { SERVICE_PAGES } from './offers';
 import { runtimeSeoConfig, SITE_URL, OG_IMAGE } from './seoRuntime';
 
 export { SITE_URL, OG_IMAGE };
@@ -39,7 +39,7 @@ export const ORG_SCHEMA: SeoSchema = {
 
 const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
   Object.entries(runtimeSeoConfig).map(([path, seo]) => {
-    const offer = OFFERS.find((o) => path === `/services/${o.slug}`);
+    const offer = SERVICE_PAGES.find((o) => path === `/services/${o.slug}`);
     const schemas: SeoSchema[] = [ORG_SCHEMA];
     if (offer) {
       schemas.push(
