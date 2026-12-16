@@ -266,6 +266,8 @@ export const OFFERS: Offer[] = [
  * are not extra catalogue entries, so they stay out of the numbered lists
  * (home, pricing, footer, contact form) that read OFFERS.
  */
+import { SOLUTIONS_EXTRA } from './solutionsExtra';
+
 export const SOLUTIONS: Offer[] = [
   {
     slug: 'n8n-automation',
@@ -327,6 +329,8 @@ export const SOLUTIONS: Offer[] = [
     ],
   },
 ];
+
+SOLUTIONS.push(...SOLUTIONS_EXTRA);
 
 /** Every page under /services/: catalogue offers plus solution pages. */
 export const SERVICE_PAGES: Offer[] = [...OFFERS, ...SOLUTIONS];

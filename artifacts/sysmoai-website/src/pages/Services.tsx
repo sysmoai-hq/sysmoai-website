@@ -49,9 +49,9 @@ export default function Services() {
         </div>
       </Section>
       <Section tone="white">
-        <Eyebrow>By tool</Eyebrow>
-        <H2 className="max-w-2xl">Looking for a specific platform?</H2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <Eyebrow>By tool or use case</Eyebrow>
+        <H2 className="max-w-2xl">Looking for a specific platform or use case?</H2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SOLUTIONS.map((s) => (
             <article key={s.slug} className="rounded-2xl border border-ink/10 bg-paper p-8">
               <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">{s.name}</h3>

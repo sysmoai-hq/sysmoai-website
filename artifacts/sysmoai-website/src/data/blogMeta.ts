@@ -10,6 +10,48 @@ export interface BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: "ai-readiness-assessment-checklist",
+    title: "AI Readiness Assessment: A Practical Checklist",
+    metaDescription: "An AI readiness assessment checks your workflows, data, people, risks and costs to show where AI will help, what must change first, and where to avoid it.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
+    slug: "ai-acceptable-use-policy-guide",
+    title: "AI Acceptable Use Policy: What to Include",
+    metaDescription: "An AI acceptable use policy sets which AI tools staff may use, what data can go into them, who approves new uses, and how often the rules are reviewed.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
+    slug: "rag-chatbot-for-business-guide",
+    title: "RAG Chatbot for Business: A Practical Guide",
+    metaDescription: "A RAG chatbot answers questions by first finding relevant passages in your own documents, then writing an answer from them and showing the sources it used.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
+    slug: "n8n-vs-make-vs-zapier",
+    title: "n8n vs Make vs Zapier: How to Choose",
+    metaDescription: "Zapier is the easiest to start with, Make suits complex visual flows, and n8n gives the most control through self-hosting and code. Choose by need.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
+    slug: "how-to-evaluate-ai-agents",
+    title: "How to Evaluate AI Agents Before and After Launch",
+    metaDescription: "Evaluate an AI agent with a test set built from real cases, pass criteria set in advance, regression tests on every change, and monitoring after launch.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
+    slug: "whatsapp-business-api-automation-guide",
+    title: "WhatsApp Business API Automation: A Safe Guide",
+    metaDescription: "Automate WhatsApp safely through Meta's official WhatsApp Business Platform, with customer opt-in, approved templates, and handoff to a person when needed.",
+    publishDate: "2026-12-17",
+    author: "Emon Hossain",
+  },
+  {
     slug: "consultants-future-shock-ai-deliverables-2027",
     title: "By 2027, Clients Will Expect AI-Powered Deliverables. Can You Deliver?",
     metaDescription: "It's 2027. A client asks two consultants for a market analysis. Consultant A delivers in 3 weeks — a 40-page PDF with generic frameworks. Consultant B…",

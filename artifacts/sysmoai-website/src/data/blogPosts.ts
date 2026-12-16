@@ -1,3 +1,4 @@
+import { guides } from './guides';
 export interface FAQ {
     question: string;
     answer: string;
@@ -29,7 +30,7 @@ export interface FAQ {
     internalLinks: InternalLink[];
   }
 
-  export const blogPosts: BlogPost[] = [
+  const legacyPosts: BlogPost[] = [
     {
       slug: 'consultants-future-shock-ai-deliverables-2027',
       title: `By 2027, Clients Will Expect AI-Powered Deliverables. Can You Deliver?`,
@@ -5267,6 +5268,8 @@ You are. You review everything. You refine everything. You own everything. AI is
     return [...new Set(blogPosts.map(p => p.articleType))];
   }
 
+  export const blogPosts: BlogPost[] = [...guides, ...legacyPosts];
+
   export const groupLabels: Record<string, string> = {
     'students': 'Students',
     'job-seekers': 'Job Seekers',
@@ -5278,6 +5281,7 @@ You are. You review everything. You refine everything. You own everything. AI is
     'f-commerce': 'F-Commerce',
     'consultants': 'Consultants',
     'corporates': 'Corporates',
+    'business': 'Business',
   };
 
   export const articleTypeLabels: Record<string, string> = {
@@ -5286,5 +5290,6 @@ You are. You review everything. You refine everything. You own everything. AI is
     'transformation': 'Transformation',
     'free-value': 'Free Value',
     'future-shock': 'Future Shock',
+    'guide': 'Practical guide',
   };
   

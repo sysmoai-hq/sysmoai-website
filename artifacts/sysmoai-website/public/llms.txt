@@ -8,6 +8,20 @@
 - Managed AI Operations: https://sysmoai.com/services/managed-ai-operations
 - Executive & Team AI Training: https://sysmoai.com/services/executive-ai-training
 - n8n Workflow Automation (delivered as a Build Sprint): https://sysmoai.com/services/n8n-automation
+- AI Agent Development (delivered as AI Systems & Agents): https://sysmoai.com/services/ai-agent-development
+- RAG Knowledge Assistant (answers from your own documents, sources shown): https://sysmoai.com/services/rag-knowledge-assistant
+- WhatsApp Business Automation (official WhatsApp Business Platform only): https://sysmoai.com/services/whatsapp-business-automation
+- AI Document Processing (invoices, orders, forms, with a human review queue): https://sysmoai.com/services/ai-document-processing
+- AI Lead Qualification (scoring against your criteria, replies approved by a person): https://sysmoai.com/services/ai-lead-qualification
+- Make and Zapier Automation (build, fix or take over): https://sysmoai.com/services/make-zapier-automation
+
+## Guides
+- AI readiness assessment checklist: https://sysmoai.com/blog/ai-readiness-assessment-checklist
+- AI acceptable use policy, what to include: https://sysmoai.com/blog/ai-acceptable-use-policy-guide
+- RAG chatbot for business: https://sysmoai.com/blog/rag-chatbot-for-business-guide
+- n8n vs Make vs Zapier: https://sysmoai.com/blog/n8n-vs-make-vs-zapier
+- How to evaluate AI agents: https://sysmoai.com/blog/how-to-evaluate-ai-agents
+- WhatsApp Business API automation: https://sysmoai.com/blog/whatsapp-business-api-automation-guide
 
 ## How we work
 Fixed scope in a written proposal. Human approval where it matters. Clients own accounts and systems. No published client results without written consent. Pricing is quoted per scope.
