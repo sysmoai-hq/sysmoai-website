@@ -3,6 +3,7 @@ import { Link, useParams } from 'wouter';
 import { motion } from 'framer-motion';
 import { Clock, ArrowLeft, ArrowRight, Share2, MessageCircle } from 'lucide-react';
 import { blogPosts, groupLabels, articleTypeLabels, type BlogPost } from '@/data/blogPosts';
+import { trimDescription } from '@/data/blogMetaRule';
 import { useTheme } from '@/contexts/ThemeContext';
 import { DirectAnswer } from '@/components/DirectAnswer';
 
@@ -38,19 +39,13 @@ export default function BlogPostPage() {
   useEffect(() => {
     if (!post) return;
 
-    document.title = `${post.title} | SYSmoAI`;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', post.metaDescription);
-
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', `https://sysmoai.com/blog/${post.slug}`);
-
+    // Title, description and canonical come from useSeo (seoRuntime.ts), the
+    // same source as the static HTML. Only the JSON-LD is added here.
     injectSchema('Article', {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: post.headline,
-      description: post.metaDescription,
+      description: trimDescription(post.metaDescription),
       author: { '@type': 'Person', name: post.author, url: 'https://sysmoai.com/about' },
       publisher: {
         '@type': 'Organization',
@@ -142,7 +137,7 @@ export default function BlogPostPage() {
       <section className="pt-8 pb-0" style={{ background: bg }}>
         <div className="max-w-3xl mx-auto px-4">
           <DirectAnswer>
-            {post.metaDescription}
+            {trimDescription(post.metaDescription)}
           </DirectAnswer>
         </div>
       </section>

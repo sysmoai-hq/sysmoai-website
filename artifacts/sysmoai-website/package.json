@@ -9,6 +9,7 @@
     "serve": "node server.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "generate-static": "tsx scripts/generate-static.ts",
+    "sync:blog-meta": "tsx scripts/sync-blog-meta.ts",
     "generate-sitemap": "tsx scripts/generate-static.ts"
   },
   "devDependencies": {
