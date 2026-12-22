@@ -84,6 +84,12 @@ export default function BlogPostPage() {
       {/* Direct Answer — GEO */}
       <section className="pt-8 pb-0" style={{ background: bg }}>
         <div className="max-w-3xl mx-auto px-4">
+          {post.articleType !== 'guide' && (
+            <p className="mb-4 rounded-xl border px-4 py-3 text-sm" style={{ borderColor, color: textColor }}>
+              Archive note: this article was written for an earlier stage of SYSmoAI. Scenarios and figures in it are
+              illustrative, not independently sourced research, and some offers it mentions have changed.
+            </p>
+          )}
           <DirectAnswer>
             {trimDescription(post.metaDescription)}
           </DirectAnswer>
