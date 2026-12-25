@@ -2,7 +2,7 @@ import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useSeo } from "@/hooks/useSeo";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import { RedirectTo } from "@/components/RedirectTo";
 import { SERVICE_PAGES } from "@/data/offers";
 import { RETIRED_ROUTES } from "@/data/redirects";
+import { chatApi } from "@/chat/client";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 
@@ -27,6 +28,11 @@ const PrivacyPolicy = lazy(() => import("@/pages/legal/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/pages/legal/TermsOfService"));
 const RefundPolicy = lazy(() => import("@/pages/legal/RefundPolicy"));
 
+// The AI chat stays off, and its file is never downloaded, unless both
+// variables are set when the site is built. See docs/AI-CHAT.md.
+const CHAT_API = chatApi(import.meta.env.VITE_AI_CHAT_ENABLED, import.meta.env.VITE_AI_CHAT_API);
+const ChatWidget = lazy(() => import("@/chat/ChatWidget"));
+
 const queryClient = new QueryClient();
 
 const Fallback = () => <div className="min-h-screen bg-night" aria-busy="true" />;
@@ -42,6 +48,18 @@ function ScrollToTop() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location]);
   return null;
+}
+
+/** Browser only: the prerendered HTML never contains the chat. */
+function Chat() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  if (!CHAT_API || !ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <ChatWidget api={CHAT_API} />
+    </Suspense>
+  );
 }
 
 function Router() {
@@ -80,6 +98,7 @@ function Router() {
         </Suspense>
       </main>
       <Footer />
+      <Chat />
     </div>
   );
 }
