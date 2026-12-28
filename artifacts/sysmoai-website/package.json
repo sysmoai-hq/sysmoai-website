@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "vite build --config vite.config.ts && vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir dist/server && tsx scripts/generate-static.ts",
+    "build": "vite build --config vite.config.ts && vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir dist/server && tsx scripts/generate-static.ts && node scripts/verify-claims.mjs",
     "serve": "node server.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "generate-static": "tsx scripts/generate-static.ts",
     "sync:blog-meta": "tsx scripts/sync-blog-meta.ts",
-    "generate-sitemap": "tsx scripts/generate-static.ts"
+    "generate-sitemap": "tsx scripts/generate-static.ts",
+    "verify:claims": "node scripts/verify-claims.mjs",
+    "test:claims": "node --test scripts/verify-claims.test.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",

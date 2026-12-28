@@ -10,18 +10,17 @@ export default function RefundPolicy() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 pt-32 md:pb-24 md:pt-40">
         <motion.div initial="hidden" animate="show" variants={fadeUp}>
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Refund Policy</h1>
-          <p className="text-slate-500 mb-10">Last updated: April 14, 2026</p>
+          <p className="text-slate-500 mb-10">Last updated: December 28, 2026</p>
 
           <div className="prose prose-slate max-w-none space-y-8 text-slate-700 leading-relaxed">
             <section>
-              <h2 className="text-xl font-bold text-slate-900 mb-3">Our guarantee</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-3">Our commitment</h2>
               <p>SYSmoAI is built on a simple commitment: every project is scoped with a written acceptance test before work starts, and our refund policy reflects that. We don't hide behind fine print — we make it right.</p>
             </section>
 
             <section>
               <h2 className="text-xl font-bold text-slate-900 mb-3">AI Quick Win</h2>
               <ul className="list-disc pl-5 space-y-2">
-                <li><strong>Guarantee:</strong> If the stated goal isn't met after delivery and one revision cycle, we rebuild the automation at no additional charge.</li>
                 <li><strong>Refund:</strong> If we cannot meet the stated goal after two attempts, a full refund is issued.</li>
                 <li><strong>Not applicable:</strong> If the goal changes after project start, or if client doesn't provide required access/information.</li>
               </ul>
