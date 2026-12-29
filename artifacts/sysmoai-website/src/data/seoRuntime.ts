@@ -52,7 +52,7 @@ const SERVICE_SEO: Record<string, [title: string, description: string]> = {
   'managed-ai-operations': ['Managed AI Services & Monitoring | SYSmoAI',
     'Managed AI operations: monitoring, fixes and monthly improvements for the AI workflows you run, with a capped scope, written reports and a named owner.'],
   'executive-ai-training': ['AI Training for Executives & Employees | SYSmoAI',
-    'Practical AI training for leaders and employees, built from your own workflows, with a written AI usage guideline your team can follow after the sessions.'],
+    'Hands-on AI training for teams, in Dhaka or online: three of your own tasks done with AI in one session, plus a draft AI usage guideline and a 30-day check.'],
   'n8n-automation': ['n8n Automation Consultant & Workflow Builds | SYSmoAI', ''],
   'ai-agent-development': ['AI Agent Development Services | SYSmoAI', ''],
   'rag-knowledge-assistant': ['RAG Knowledge Assistant for Business | SYSmoAI', ''],
