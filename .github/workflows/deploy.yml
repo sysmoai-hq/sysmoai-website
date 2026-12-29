@@ -41,6 +41,19 @@ jobs:
       - name: Verify deploy output
         run: test -f artifacts/sysmoai-website/dist/public/index.html
 
+      - name: Check the built pages
+        working-directory: artifacts/sysmoai-website
+        run: node checks/site.mjs
+
+      - name: Check the contact form in a simulated page
+        if: always()
+        working-directory: artifacts/sysmoai-website
+        run: |
+          npm install --silent --prefix /tmp/jt jsdom
+          pnpm exec vite build --config vite.config.ts --ssr checks/form-entry.tsx --outDir /tmp/fc --logLevel warn
+          ls /tmp/fc
+          BUNDLE=/tmp/fc/form-entry.js node checks/form.mjs
+
 # Production deployment is intentionally disabled here until the Cloudflare
 # project, account, token, output directory, and rollback procedure are verified.
 # Re-enable deployment as a separate gated job only after those checks pass.
