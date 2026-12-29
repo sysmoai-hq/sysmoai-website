@@ -122,7 +122,7 @@ export const OFFERS: Offer[] = [
     timeline:
       'About 10 working days for one standard workflow, counted from signed scope and access to your accounts. Larger builds usually take two to six weeks.',
     // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
-    commercial: 'BDT 24,999 for one standard workflow, as described on this service page. Larger builds are quoted in the proposal.',
+    commercial: 'BDT 24,999 for one standard workflow, as described on the Build Sprint page. Larger builds are quoted in the proposal.',
     enquiry: [
       'The task you want off your hands, in one or two sentences',
       'How often it is done, and roughly how long it takes each time',
