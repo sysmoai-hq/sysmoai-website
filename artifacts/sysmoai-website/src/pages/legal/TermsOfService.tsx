@@ -10,7 +10,7 @@ export default function TermsOfService() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 pt-32 md:pb-24 md:pt-40">
         <motion.div initial="hidden" animate="show" variants={fadeUp}>
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Terms of Service</h1>
-          <p className="text-slate-500 mb-10">Last updated: April 14, 2026</p>
+          <p className="text-slate-500 mb-10">Last updated: December 30, 2026</p>
 
           <div className="prose prose-slate max-w-none space-y-8 text-slate-700 leading-relaxed">
             <section>
@@ -21,11 +21,10 @@ export default function TermsOfService() {
             <section>
               <h2 className="text-xl font-bold text-slate-900 mb-3">2. Payment terms</h2>
               <ul className="list-disc pl-5 space-y-2">
-                <li><strong>AI Quick Win:</strong> 100% payment required before work begins.</li>
-                <li><strong>AI Sprint & other projects:</strong> 50% upfront, 50% upon delivery and client approval.</li>
-                <li><strong>AI Retainer:</strong> Monthly billing. Due at the start of each month.</li>
+                <li>The price, payment schedule and due dates for each engagement are set out in its written scope or proposal before work begins. This page does not set a standard payment schedule.</li>
                 <li>Accepted payment methods are confirmed at the proposal stage. All payments are processed through official channels only.</li>
-                <li>Work will not commence until the initial payment is confirmed.</li>
+                <li>If the written scope or proposal asks for a payment before work starts, work begins once that payment is confirmed.</li>
+                <li>Packages and payment schedules shown on older SYSmoAI pages are no longer offered. Terms already agreed in writing for an engagement are not changed by this page.</li>
               </ul>
             </section>
 
@@ -36,7 +35,7 @@ export default function TermsOfService() {
 
             <section>
               <h2 className="text-xl font-bold text-slate-900 mb-3">4. Delivery & timelines</h2>
-              <p>Delivery timelines are estimates based on agreed scope and our current workload. Delays caused by client non-responsiveness (missing approvals, not providing required information) do not affect our delivery obligation timeline. We will communicate any delays proactively.</p>
+              <p>Delivery timelines are estimates based on agreed scope and our current workload. If we are waiting for something we need from you, such as an approval, information or access, the delivery date moves by at least the length of that delay. We will communicate any delays proactively.</p>
             </section>
 
             <section>
