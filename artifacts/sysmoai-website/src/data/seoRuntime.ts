@@ -23,7 +23,7 @@ const pages: [path: string, title: string, description: string][] = [
   ['/', 'SYSmoAI | AI Automation, Agents & Systems Studio',
     'SYSmoAI assesses, designs, builds and runs AI workflows and systems: tested against a written standard, owned by you, with people in control.'],
   ['/services', 'AI Automation & AI Agent Services | SYSmoAI',
-    'AI workflow assessment, build sprints, custom AI systems and agents, managed AI operations, and executive and team AI training, quoted per written scope.'],
+    'AI workflow assessment, build sprints, custom AI systems and agents, managed AI operations, and executive and team AI training, each with a written scope.'],
   ['/approach', 'Our Approach to AI Delivery | SYSmoAI',
     'Written acceptance tests, human approval, data handling agreed up front, evaluation on real examples and full ownership transfer.'],
   ['/pricing', 'Engagements and Pricing | SYSmoAI',

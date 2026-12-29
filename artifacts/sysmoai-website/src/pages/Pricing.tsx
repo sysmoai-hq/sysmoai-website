@@ -2,14 +2,14 @@ import { Link } from 'wouter';
 import { ButtonLink, ClosingCta, Eyebrow, H2, PageHero, Section } from '@/components/site/ui';
 import { OFFERS } from '@/data/offers';
 
-/** No figures are published: no price is approved yet (U01 price hold). */
+/** The two approved prices come from `commercial` in src/data/offers.ts. Nothing else has a figure. */
 export default function Pricing() {
   return (
     <>
       <PageHero
         eyebrow="Engagements"
         title="Priced to the scope, agreed in writing."
-        lead="Every company’s workflows, systems and risks are different, so we quote after we understand yours. You see the full price, scope and exclusions before you commit."
+        lead="A standard Build Sprint and an on-site team training session have a set price. Everything else we quote after we understand your workflows, systems and risks. You see the full price, scope and exclusions before you commit."
       >
         <ButtonLink href="/contact" variant="light">
           Request a scoped proposal

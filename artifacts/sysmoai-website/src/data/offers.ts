@@ -3,8 +3,9 @@
  *
  * Source drafts: Drive BP03 / SYS-COM-03 offer catalog, O03-C07 (Workflow
  * Assessment copy), O04-C07 (One-Workflow Build Sprint copy), O05-C01
- * (Advisory Retainer card). No price is approved, so no figure appears here:
- * every engagement is quoted as a fixed scope in a written proposal.
+ * (Advisory Retainer card). The owner approved two prices on 2026-12-30: the
+ * standard Build Sprint and the on-site team training session. No other price
+ * is approved: everything else is quoted as a fixed scope in a written proposal.
  *
  * Claim rules (U01 charter + BP03 §C): no guaranteed ROI, revenue, time saved
  * or rankings; no 24/7; no unlimited work; no client names or results without
@@ -120,9 +121,8 @@ export const OFFERS: Offer[] = [
     ],
     timeline:
       'About 10 working days for one standard workflow, counted from signed scope and access to your accounts. Larger builds usually take two to six weeks.',
-    // PRICE SLOT: Build Sprint. No figure until the owner approves one. It would go in this
-    // string, which the service page ("Commercials") and the /pricing table both show.
-    commercial: 'Fixed price for a fixed scope, set out in the proposal.',
+    // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
+    commercial: 'BDT 24,999 for one standard workflow, as described on this service page. Larger builds are quoted in the proposal.',
     enquiry: [
       'The task you want off your hands, in one or two sentences',
       'How often it is done, and roughly how long it takes each time',
@@ -277,9 +277,9 @@ export const OFFERS: Offer[] = [
     ],
     timeline:
       'Usually within 7 working days of receiving your files. Executive briefings and programmes of several sessions are scheduled separately.',
-    // PRICE SLOT: Executive & Team AI Training. No figure until the owner approves one. It would
-    // go in this string, which the service page ("Commercials") and the /pricing table both show.
-    commercial: 'Quoted per session or programme, set out in the proposal.',
+    // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
+    commercial:
+      'BDT 35,000 for one half-day session at your office in Dhaka, for up to 15 people. Online sessions and longer programmes are quoted separately.',
     enquiry: [
       'How many people would join, and what their roles are',
       'Two or three tasks that take the team the most time',
