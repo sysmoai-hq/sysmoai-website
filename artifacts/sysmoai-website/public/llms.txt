@@ -24,7 +24,7 @@
 - WhatsApp Business API automation: https://sysmoai.com/blog/whatsapp-business-api-automation-guide
 
 ## How we work
-Fixed scope in a written proposal. Human approval where it matters. Clients own accounts and systems. No published client results without written consent. Pricing is quoted per scope.
+Fixed scope in a written proposal. Human approval where it matters. Clients own accounts and systems. No published client results without written consent. A standard Build Sprint is BDT 24,999; an on-site AI training session in Dhaka for up to 15 people is BDT 35,000. Everything else is quoted per scope.
 
 ## Contact
 - https://sysmoai.com/contact
