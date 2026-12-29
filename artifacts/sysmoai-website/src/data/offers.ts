@@ -3,8 +3,9 @@
  *
  * Source drafts: Drive BP03 / SYS-COM-03 offer catalog, O03-C07 (Workflow
  * Assessment copy), O04-C07 (One-Workflow Build Sprint copy), O05-C01
- * (Advisory Retainer card). No price is approved, so no figure appears here:
- * every engagement is quoted as a fixed scope in a written proposal.
+ * (Advisory Retainer card). The owner approved two prices on 2026-12-30: the
+ * standard Build Sprint and the on-site team training session. No other price
+ * is approved: everything else is quoted as a fixed scope in a written proposal.
  *
  * Claim rules (U01 charter + BP03 §C): no guaranteed ROI, revenue, time saved
  * or rankings; no 24/7; no unlimited work; no client names or results without
@@ -25,6 +26,8 @@ export interface Offer {
   notIncluded: string[];
   timeline: string;
   commercial: string;
+  /** What to send with a first message. Shown as a "How to start" block when present. */
+  enquiry?: string[];
   faq: { q: string; a: string }[];
 }
 
@@ -84,40 +87,60 @@ export const OFFERS: Offer[] = [
     short: 'One workflow, built properly, tested and handed over.',
     headline: 'One workflow, built to a written acceptance test.',
     summary:
-      'We design, build and test one AI-assisted workflow end to end — inside the tools you already use — then train your team and hand everything over. Scope and the acceptance test are fixed in writing before any build work begins.',
+      'We take one task your team repeats every week and build a workflow that does the preparation, inside the tools you already use. AI drafts, a person approves, and nothing goes out on its own. Scope and the acceptance test are fixed in writing before any build work begins.',
     forWhom: [
-      'Teams with one recurring process that is clearly worth automating',
+      'Teams that do the same task by hand every week, such as a weekly report, an order or enquiry log, or first drafts of quotations',
+      'Businesses where that task takes at least three hours a week and someone can own the result',
       'Companies that completed an assessment and want the first build done right',
-      'Leaders who want a working system, not a slide deck',
     ],
     outcomes: [
-      'A working workflow in production, passing the acceptance test agreed at the start',
-      'Human approval built in wherever the system drafts something a customer will see',
-      'Your team trained to run it, with documentation they can actually follow',
+      'One working workflow in your own accounts, tested on five of your real examples',
+      'A person approves every draft before it reaches a customer',
+      'Your team knows how to run it, with a recorded walkthrough to go back to',
     ],
     deliverables: [
-      'Solution design and written acceptance test, signed off before build',
-      'The workflow built in your accounts: automations, prompts, integrations and checks',
-      'Test record against the acceptance criteria, using your real examples',
-      'Runbook, recorded walkthrough and a live handover session',
-      'A defined support window after go-live, set out in the proposal',
+      'A written acceptance test, agreed before build',
+      'One workflow with up to two connected tools, built in your accounts',
+      'A test record showing the result on five of your real examples',
+      'Written instructions and a recorded walkthrough',
+      'A one-hour live handover call',
+      'Fixes for faults in the agreed workflow for 14 days after handover',
+      'One round of revisions within the agreed scope',
     ],
     process: [
-      { step: 'Design', detail: 'We confirm the workflow, the data it touches, and what "working" means in measurable terms.' },
-      { step: 'Build', detail: 'We build in short cycles and show progress on your real cases, not demos.' },
-      { step: 'Test', detail: 'We run the acceptance test with your team and fix what fails.' },
-      { step: 'Handover', detail: 'Training, documentation and ownership transfer of every account and credential.' },
+      { step: 'Agree the task', detail: 'You show us how it is done today. We write down the scope and what "working" means.' },
+      { step: 'Build', detail: 'We build in your accounts and show progress on your real cases, not demos.' },
+      { step: 'Test', detail: 'We run five of your real examples with you and fix what fails.' },
+      { step: 'Handover', detail: 'Live call, instructions and recording. Every account and credential stays yours.' },
     ],
     notIncluded: [
-      'Open-ended scope: anything beyond the agreed workflow is quoted separately',
+      'Replies sent to customers without a person approving them',
+      'WhatsApp Business API set-up, payment handling, a new website or cleaning up old data: each is scoped and quoted separately',
       'Third-party subscription, API and hosting costs, which are billed to you directly',
+      'Anything beyond the agreed workflow, which is quoted in writing before it starts',
     ],
-    timeline: 'Typically two to six weeks from signed scope, depending on integrations.',
-    commercial: 'Fixed price for a fixed scope, set out in the proposal.',
+    timeline:
+      'About 10 working days for one standard workflow, counted from signed scope and access to your accounts. Larger builds usually take two to six weeks.',
+    // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
+    commercial: 'BDT 24,999 for one standard workflow, as described on the Build Sprint page. Larger builds are quoted in the proposal.',
+    enquiry: [
+      'The task you want off your hands, in one or two sentences',
+      'How often it is done, and roughly how long it takes each time',
+      'The tools it touches today, such as email, spreadsheets or a CRM',
+      'One example with names, numbers and other private details removed',
+    ],
     faq: [
       {
+        q: 'Which tasks suit a Build Sprint?',
+        a: 'Tasks with a clear start and finish that repeat often: preparing a report, sorting enquiries into a list, drafting a quotation from your own template. If your task is not worth automating, we will say so.',
+      },
+      {
         q: 'Which tools do you build with?',
-        a: 'Whatever fits your stack and team — workflow platforms such as n8n or Make, the major model providers, and your existing CRM, helpdesk, documents and spreadsheets. We prefer tools your team can maintain.',
+        a: 'Whatever fits your stack and team: workflow platforms such as n8n or Make, the major model providers, and your existing CRM, helpdesk, documents and spreadsheets. We prefer tools your team can maintain.',
+      },
+      {
+        q: 'What if we want to change the scope halfway?',
+        a: 'We pause, write down the change and quote it. You decide before any extra work starts.',
       },
       {
         q: 'Who owns the result?',
@@ -220,41 +243,65 @@ export const OFFERS: Offer[] = [
     number: '05',
     name: 'Executive & Team AI Training',
     short: 'Practical AI capability for leaders and teams.',
-    headline: 'Practical AI capability, built around your team’s real work.',
+    headline: 'Your team finishes three of its own tasks with AI, in one session.',
     summary:
-      'Briefings for leadership and hands-on sessions for teams, built from your own workflows rather than generic demos. Each programme ends with usage guidelines your team can follow and a short list of next steps.',
+      'A hands-on session built from your own files, not generic demos. Your team completes three real tasks before the session ends and leaves with a one-page draft guideline on using AI safely. We check in again after 30 days.',
     forWhom: [
-      'Leadership teams setting AI direction, policy and budget',
-      'Departments that need to use AI tools well, safely and consistently',
+      'Office teams that spend hours on email, reports, proposals or spreadsheets',
+      'Leaders who want clear rules on what may and may not go into an AI tool',
       'Organisations preparing an internal AI usage policy',
     ],
     outcomes: [
-      'Leaders who can judge AI proposals and vendors with confidence',
-      'Teams using AI tools on real tasks, with clear rules on data and review',
-      'A written AI usage guideline tailored to your organisation',
+      'Three of your real tasks completed with AI during the session',
+      'A shared set of rules on data, checking and approval',
+      'A short list of what to improve next, in order',
     ],
     deliverables: [
-      'Pre-session review of your workflows and current tool use',
-      'Executive briefing and/or hands-on team workshops',
-      'Practice exercises built from your own documents and tasks',
-      'AI usage guideline draft and a next-steps memo',
+      'A 30-minute call before the session to choose the three tasks',
+      'Practice exercises prepared from your own files',
+      'One hands-on session: half a day at your office in Dhaka for up to 15 people, or three hours online for up to 6',
+      'A one-page draft AI usage guideline, with one round of revisions',
+      'A next-steps list',
+      'A 45-minute follow-up call after 30 days',
     ],
     process: [
-      { step: 'Needs review', detail: 'Short interviews and a look at how your teams work today.' },
-      { step: 'Programme design', detail: 'Sessions shaped around your workflows, roles and risk rules.' },
-      { step: 'Delivery', detail: 'Live remote sessions.' },
-      { step: 'Follow-up', detail: 'Usage guideline, materials and a next-steps memo.' },
+      { step: 'Choose the tasks', detail: 'A 30-minute call. You pick three tasks your team really does.' },
+      { step: 'Prepare', detail: 'You send sample files with private details removed. We build the exercises from them.' },
+      { step: 'Session', detail: 'Your team does the work, on site in Dhaka or live online, and we help as they go.' },
+      { step: 'Follow-up', detail: 'Guideline and next-steps list, then a check after 30 days.' },
     ],
     notIncluded: [
       'Certification or accreditation',
-      'Legal sign-off of your AI policy — we draft, your counsel approves',
+      'Legal sign-off of your AI policy: we draft, your counsel approves',
+      'AI tool subscriptions, travel outside Dhaka and building software',
     ],
-    timeline: 'Single sessions or multi-week programmes.',
-    commercial: 'Quoted per programme.',
+    timeline:
+      'Usually within 7 working days of receiving your files. Executive briefings and programmes of several sessions are scheduled separately.',
+    // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
+    commercial:
+      'BDT 35,000 for one half-day session at your office in Dhaka, for up to 15 people. Online sessions and longer programmes are quoted separately.',
+    enquiry: [
+      'How many people would join, and what their roles are',
+      'Two or three tasks that take the team the most time',
+      'The AI tools the team already uses, if any',
+      'On site in Dhaka or online, and dates that suit you',
+    ],
     faq: [
       {
         q: 'Is this a course?',
-        a: 'No. It is built around your organisation’s work, tools and rules, so what people practise is what they will actually do on Monday.',
+        a: 'No. It is built around your team’s own work, tools and rules, so what people practise is what they will do the next working day.',
+      },
+      {
+        q: 'Do we need paid AI tools?',
+        a: 'Not always. We work with what your team already has and tell you before the session if a task needs a paid plan. Any subscription is in your own account.',
+      },
+      {
+        q: 'What happens to the files we send?',
+        a: 'Remove names and private details first. Before you send anything, we agree in writing how the files are used and when they are deleted.',
+      },
+      {
+        q: 'Can you train a larger group or run several sessions?',
+        a: 'Yes. Larger groups, executive briefings and longer programmes are scoped and quoted separately.',
       },
     ],
   },

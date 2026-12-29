@@ -6,11 +6,13 @@ import NotFound from '@/pages/not-found';
 export default function ServiceDetail({ slug }: { slug: string }) {
   const offer = offerBySlug(slug);
   if (!offer) return <NotFound />;
+  // The contact form reads ?service= and preselects the matching engagement.
+  const contactHref = offer.enquiry ? `/contact?service=${offer.slug}` : '/contact';
 
   return (
     <>
       <PageHero eyebrow={`${offer.number} · ${offer.name}`} title={offer.headline} lead={offer.summary}>
-        <ButtonLink href="/contact" variant="light">
+        <ButtonLink href={contactHref} variant="light">
           Discuss this engagement
         </ButtonLink>
         <ButtonLink href="/services" variant="ghost-light">
@@ -77,7 +79,33 @@ export default function ServiceDetail({ slug }: { slug: string }) {
         </dl>
       </Section>
 
-      <Section>
+      {offer.enquiry && (
+        <Section>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <Eyebrow>How to start</Eyebrow>
+              <H2>What to send us.</H2>
+              <p className="mt-6 max-w-md text-[16px] leading-relaxed text-ink-soft">
+                We reply on business days, then arrange a 30-minute discovery call at no charge. You see the scope and
+                the price in writing before you decide.
+              </p>
+              <ButtonLink href={contactHref} className="mt-8">
+                Send an enquiry
+              </ButtonLink>
+            </div>
+            <ol className="border-t border-ink/10">
+              {offer.enquiry.map((item, i) => (
+                <li key={item} className="flex gap-6 border-b border-ink/10 py-5">
+                  <span className="font-mono text-sm text-brand">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[17px] leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Section>
+      )}
+
+      <Section tone={offer.enquiry ? 'white' : 'paper'}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <Eyebrow>Questions</Eyebrow>
