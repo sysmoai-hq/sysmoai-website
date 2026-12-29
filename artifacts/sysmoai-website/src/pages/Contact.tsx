@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -31,18 +31,44 @@ function compose(d: FormData) {
 /**
  * There is no server behind the form: it opens the visitor's own email client
  * (or WhatsApp) with the message filled in, and nothing is stored by the site.
+ * The enquiry reaches us only when the visitor sends that message, so after a
+ * click the page says so and offers the text to copy, for visitors whose
+ * device has no email app.
  */
 export default function Contact() {
   const [sent, setSent] = useState<'email' | 'whatsapp' | null>(null);
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const [prepared, setPrepared] = useState('');
+  const [copied, setCopied] = useState<'yes' | 'no' | null>(null);
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  // A service page can link here as /contact?service=<slug>. Read after mount: the page is prerendered.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('service');
+    const offer = OFFERS.find((o) => o.slug === slug);
+    if (offer) setValue('service', offer.name);
+  }, [setValue]);
+
+  const showPrepared = (d: FormData, channel: 'email' | 'whatsapp') => {
+    setPrepared(compose(d));
+    setCopied(null);
+    setSent(channel);
+  };
+  const copyPrepared = async () => {
+    try {
+      await navigator.clipboard.writeText(prepared);
+      setCopied('yes');
+    } catch {
+      setCopied('no');
+    }
+  };
 
   const byEmail = handleSubmit((d) => {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(compose(d))}`;
-    setSent('email');
+    showPrepared(d, 'email');
   });
   const byWhatsApp = handleSubmit((d) => {
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(compose(d))}`, '_blank', 'noopener,noreferrer');
-    setSent('whatsapp');
+    showPrepared(d, 'whatsapp');
   });
 
   const field = 'mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[16px] text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20';
@@ -98,11 +124,40 @@ export default function Contact() {
               </button>
             </div>
             {sent && (
-              <p role="status" className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-ink">
-                {sent === 'email'
-                  ? `Your email app should now be open. If it is not, write to ${EMAIL}.`
-                  : 'WhatsApp should now be open in a new tab. Press send there to reach us.'}
-              </p>
+              <div role="status" className="space-y-4 rounded-xl bg-blue-50 px-5 py-4 text-sm leading-relaxed text-ink">
+                <p>
+                  <strong>One more step: your message is not sent yet.</strong>{' '}
+                  {sent === 'email'
+                    ? 'Your email app should now be open with the text filled in. Press send there.'
+                    : 'WhatsApp should now be open in a new tab. Press send there.'}
+                </p>
+                <p>
+                  Nothing opened? Copy the text below and email it to{' '}
+                  <a href={`mailto:${EMAIL}`} className="font-medium underline">
+                    {EMAIL}
+                  </a>
+                  .
+                </p>
+                <textarea
+                  readOnly
+                  rows={6}
+                  value={prepared}
+                  aria-label="Your message"
+                  onFocus={(e) => e.currentTarget.select()}
+                  className="w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-[15px]"
+                />
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={copyPrepared}
+                    className="rounded-full border border-ink/15 bg-white px-5 py-2 font-medium hover:border-ink/40"
+                  >
+                    Copy message
+                  </button>
+                  {copied === 'yes' && <span>Copied.</span>}
+                  {copied === 'no' && <span>Could not copy. Select the text above and copy it.</span>}
+                </div>
+              </div>
             )}
           </form>
 
