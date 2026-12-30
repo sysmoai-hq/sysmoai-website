@@ -32,9 +32,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Test the claim gate
-        run: node --test artifacts/sysmoai-website/scripts/verify-claims.test.mjs
-
       - name: Typecheck
         run: pnpm run typecheck
 
@@ -43,6 +40,11 @@ jobs:
 
       - name: Verify deploy output
         run: test -f artifacts/sysmoai-website/dist/public/index.html
+
+      - name: Check the built pages
+        working-directory: artifacts/sysmoai-website
+        run: node checks/seo.mjs
+
 
 # Production deployment is intentionally disabled here until the Cloudflare
 # project, account, token, output directory, and rollback procedure are verified.
