@@ -12,6 +12,7 @@
 - NEVER claim: "Results Guaranteed" or "guaranteed or rebuilt free"
 - Payment phrasing: "Payment details confirmed at proposal stage"
 - International: "Global delivery. Payment details confirmed at proposal stage."
+- The NEVER rules are checked on every build by `artifacts/sysmoai-website/scripts/verify-claims.mjs`; a page that breaks one fails `pnpm run build`. When you add a rule here, add its pattern to `scripts/claims-gate.mjs` and a case to `scripts/verify-claims.test.mjs`.
 
 ## Build
 - pnpm install + pnpm build from artifacts/sysmoai-website
