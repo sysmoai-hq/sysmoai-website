@@ -36,7 +36,7 @@ const pages: [path: string, title: string, description: string][] = [
   ['/faq', 'Frequently Asked Questions | SYSmoAI',
     'How SYSmoAI works: engagements, pricing, ownership, data handling, timelines and working across time zones.'],
   ['/blog', 'AI Guides for Business Teams | SYSmoAI',
-    'Practical guides from SYSmoAI on AI readiness, acceptable use policies, RAG assistants, agent evaluation, WhatsApp automation and choosing automation tools.'],
+    'Practical guides from SYSmoAI on AI training costs, readiness, acceptable use policies, RAG assistants, agent evaluation and choosing automation tools.'],
   ['/privacy-policy', 'Privacy Policy | SYSmoAI', 'How SYSmoAI collects, uses, stores and protects personal data from website visitors, enquiries and client engagements.'],
   ['/terms-of-service', 'Terms of Service | SYSmoAI', 'The terms that apply when you use sysmoai.com and when you engage SYSmoAI for assessments, builds, operations or training.'],
   ['/refund-policy', 'Refund Policy | SYSmoAI', 'The SYSmoAI refund policy for assessments, build sprints, managed AI operations and training engagements, and how to ask for a refund.'],

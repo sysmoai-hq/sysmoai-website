@@ -10,6 +10,13 @@ export interface BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: "corporate-ai-training-cost-bangladesh",
+    title: "Corporate AI Training Cost in Bangladesh: Price Guide",
+    metaDescription: "Fees we checked for corporate AI training in Bangladesh: BDT 3,000 a person for an open one-day course, up to BDT 56,700 a day for a private team session.",
+    publishDate: "2026-12-30",
+    author: "Emon Hossain",
+  },
+  {
     slug: "ai-readiness-assessment-checklist",
     title: "AI Readiness Assessment: A Practical Checklist",
     metaDescription: "An AI readiness assessment checks your workflows, data, people, risks and costs to show where AI will help, what must change first, and where to avoid it.",
