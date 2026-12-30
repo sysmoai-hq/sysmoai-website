@@ -1,6 +1,7 @@
 /** Build-time SEO (static HTML + sitemap). Titles live in seoRuntime.ts. */
 import { blogPosts } from './blogPosts';
 import { SERVICE_PAGES } from './offers';
+import { priceFor } from './prices';
 import { runtimeSeoConfig, SITE_URL, OG_IMAGE, blogTitle } from './seoRuntime';
 
 import { trimDescription } from './blogMetaRule';
@@ -25,6 +26,7 @@ export interface RouteSeo {
 }
 
 // No legal-entity type, price range or social profiles: none is verified.
+// The only prices in the structured data are the two in prices.ts, on their own service pages.
 export const ORG_SCHEMA: SeoSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -64,6 +66,7 @@ const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
   Object.entries(runtimeSeoConfig).map(([path, seo]) => {
     const offer = SERVICE_PAGES.find((o) => path === `/services/${o.slug}`);
     const schemas: SeoSchema[] = [ORG_SCHEMA];
+    const price = offer && priceFor(offer.slug);
     if (path === '/') schemas.push(WEBSITE_SCHEMA);
     if (offer) {
       schemas.push(
@@ -75,6 +78,16 @@ const staticRoutes: Record<string, RouteSeo> = Object.fromEntries(
           url: seo.canonical,
           provider: { '@type': 'ProfessionalService', name: 'SYSmoAI', url: SITE_URL },
           areaServed: 'Worldwide',
+          ...(price && {
+            offers: {
+              '@type': 'Offer',
+              price: price.amount,
+              priceCurrency: price.currency,
+              description: price.covers,
+              url: seo.canonical,
+              areaServed: { '@type': 'Country', name: 'Bangladesh' },
+            },
+          }),
         },
         {
           '@context': 'https://schema.org',

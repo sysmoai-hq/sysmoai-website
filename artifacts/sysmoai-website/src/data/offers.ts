@@ -12,6 +12,8 @@
  * written consent; human approval before anything customer-facing is sent.
  */
 
+import { BUILD_SPRINT_PRICE, TEAM_TRAINING_PRICE } from './prices';
+
 export interface Offer {
   slug: string;
   number: string;
@@ -28,6 +30,8 @@ export interface Offer {
   commercial: string;
   /** What to send with a first message. Shown as a "How to start" block when present. */
   enquiry?: string[];
+  /** Price, size, time and place, shown as an "At a glance" block under the page heading when present. */
+  facts?: { label: string; value: string }[];
   faq: { q: string; a: string }[];
 }
 
@@ -85,9 +89,9 @@ export const OFFERS: Offer[] = [
     number: '02',
     name: 'Build Sprint',
     short: 'One workflow, built properly, tested and handed over.',
-    headline: 'One workflow, built to a written acceptance test.',
+    headline: 'One repeated task, automated and tested, for a fixed price.',
     summary:
-      'We take one task your team repeats every week and build a workflow that does the preparation, inside the tools you already use. AI drafts, a person approves, and nothing goes out on its own. Scope and the acceptance test are fixed in writing before any build work begins.',
+      'AI workflow automation for businesses in Bangladesh and teams elsewhere. We take one task your team repeats every week and build a workflow that does the preparation, inside the tools you already use. AI drafts, a person approves, and nothing goes out on its own. Scope and the acceptance test are fixed in writing before any build work begins.',
     forWhom: [
       'Teams that do the same task by hand every week, such as a weekly report, an order or enquiry log, or first drafts of quotations',
       'Businesses where that task takes at least three hours a week and someone can own the result',
@@ -122,7 +126,13 @@ export const OFFERS: Offer[] = [
     timeline:
       'About 10 working days for one standard workflow, counted from signed scope and access to your accounts. Larger builds usually take two to six weeks.',
     // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
-    commercial: 'BDT 24,999 for one standard workflow, as described on the Build Sprint page. Larger builds are quoted in the proposal.',
+    commercial: `${BUILD_SPRINT_PRICE} for one standard workflow, as described on the Build Sprint page. Larger builds are quoted in the proposal.`,
+    facts: [
+      { label: 'Price', value: `${BUILD_SPRINT_PRICE} for one standard workflow` },
+      { label: 'Time', value: 'About 10 working days from signed scope and account access' },
+      { label: 'Scope', value: 'One workflow, up to two connected tools, in your own accounts' },
+      { label: 'Testing', value: 'Five of your real examples, then 14 days of fault fixes' },
+    ],
     enquiry: [
       'The task you want off your hands, in one or two sentences',
       'How often it is done, and roughly how long it takes each time',
@@ -130,6 +140,10 @@ export const OFFERS: Offer[] = [
       'One example with names, numbers and other private details removed',
     ],
     faq: [
+      {
+        q: 'How much does it cost to automate one workflow?',
+        a: `${BUILD_SPRINT_PRICE} for one standard workflow: up to two connected tools, a test on five of your real examples, a handover call and 14 days of fault fixes. Tool subscriptions, API use and hosting are billed to you directly. Larger builds are quoted in writing.`,
+      },
       {
         q: 'Which tasks suit a Build Sprint?',
         a: 'Tasks with a clear start and finish that repeat often: preparing a report, sorting enquiries into a list, drafting a quotation from your own template. If your task is not worth automating, we will say so.',
@@ -243,9 +257,9 @@ export const OFFERS: Offer[] = [
     number: '05',
     name: 'Executive & Team AI Training',
     short: 'Practical AI capability for leaders and teams.',
-    headline: 'Your team finishes three of its own tasks with AI, in one session.',
+    headline: 'Corporate AI training in Dhaka, built on three of your team’s own tasks.',
     summary:
-      'A hands-on session built from your own files, not generic demos. Your team completes three real tasks before the session ends and leaves with a one-page draft guideline on using AI safely. We check in again after 30 days.',
+      'A hands-on session at your office or online, built from your own files, not generic demos. Your team completes three real tasks before the session ends and leaves with a one-page draft guideline on using AI safely. We check in again after 30 days.',
     forWhom: [
       'Office teams that spend hours on email, reports, proposals or spreadsheets',
       'Leaders who want clear rules on what may and may not go into an AI tool',
@@ -279,7 +293,13 @@ export const OFFERS: Offer[] = [
       'Usually within 7 working days of receiving your files. Executive briefings and programmes of several sessions are scheduled separately.',
     // Approved by the owner 2026-12-30. Shown on the service page and in the /pricing table.
     commercial:
-      'BDT 35,000 for one half-day session at your office in Dhaka, for up to 15 people. Online sessions and longer programmes are quoted separately.',
+      `${TEAM_TRAINING_PRICE} for one half-day session at your office in Dhaka, for up to 15 people. Online sessions and longer programmes are quoted separately.`,
+    facts: [
+      { label: 'Price', value: `${TEAM_TRAINING_PRICE} on site, for the whole group` },
+      { label: 'Group', value: 'Up to 15 people on site; up to 6 online' },
+      { label: 'Time', value: 'Half a day on site; three hours online' },
+      { label: 'Place', value: 'Your office in Dhaka, or live online' },
+    ],
     enquiry: [
       'How many people would join, and what their roles are',
       'Two or three tasks that take the team the most time',
@@ -287,6 +307,14 @@ export const OFFERS: Offer[] = [
       'On site in Dhaka or online, and dates that suit you',
     ],
     faq: [
+      {
+        q: 'How much does corporate AI training cost in Dhaka?',
+        a: `SYSmoAI charges ${TEAM_TRAINING_PRICE} for one half-day session at your office in Dhaka, for up to 15 people. It is one price for the group, not a fee per person. Online sessions and longer programmes are quoted separately.`,
+      },
+      {
+        q: 'Do you come to our office?',
+        a: 'Yes, within Dhaka. Travel outside Dhaka is quoted separately. Teams in other cities or countries can join live online: a three-hour session for up to 6 people.',
+      },
       {
         q: 'Is this a course?',
         a: 'No. It is built around your team’s own work, tools and rules, so what people practise is what they will do the next working day.',

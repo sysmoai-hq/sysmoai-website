@@ -27,6 +27,7 @@ const DIST = path.join(ROOT, 'dist', 'public');
 const { seoConfig } = (await import('../src/data/seo.js')) as typeof import('../src/data/seo');
 const { blogPosts } = (await import('../src/data/blogPosts.js')) as typeof import('../src/data/blogPosts');
 const { blogPostsMeta } = (await import('../src/data/blogMeta.js')) as typeof import('../src/data/blogMeta');
+const { priceFor, priceLabel } = (await import('../src/data/prices.js')) as typeof import('../src/data/prices');
 const { toBlogMeta } = (await import('../src/data/blogMetaRule.js')) as typeof import('../src/data/blogMetaRule');
 
 // ---------------------------------------------------------------------------
@@ -157,6 +158,8 @@ function injectBody(html: string, bodyHtml: string): string {
 // 3. Write per-route HTML files
 // ---------------------------------------------------------------------------
 
+const llmsTxt = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf-8');
+
 let generated = 0;
 let skipped = 0;
 
@@ -186,6 +189,17 @@ for (const [route, seo] of Object.entries(seoConfig)) {
   // A route in seoConfig with no matching <Route> renders the NotFound screen.
   if (bodyHtml.includes('data-testid="link-404-home"')) {
     console.error(`ERROR: ${route} prerendered as the "not found" screen; it has no <Route> in App.tsx.`);
+    process.exit(1);
+  }
+
+  // A price in the structured data must be the price a visitor reads on the page.
+  const price = priceFor(route.replace('/services/', ''));
+  if (price && !bodyHtml.includes(priceLabel(price))) {
+    console.error(`ERROR: ${route} has ${priceLabel(price)} in its structured data but not in its text.`);
+    process.exit(1);
+  }
+  if (price && !llmsTxt.includes(priceLabel(price))) {
+    console.error(`ERROR: public/llms.txt does not give the current price of ${route} (${priceLabel(price)}).`);
     process.exit(1);
   }
 
