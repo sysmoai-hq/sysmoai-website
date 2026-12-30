@@ -21,6 +21,19 @@ export default function ServiceDetail({ slug }: { slug: string }) {
       </PageHero>
 
       <Section tone="white">
+        {offer.facts && (
+          <div className="mb-16">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">At a glance</h2>
+            <dl className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {offer.facts.map((f) => (
+                <div key={f.label} className="border-t border-ink/15 pt-5">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">{f.label}</dt>
+                  <dd className="mt-3 font-display text-lg font-semibold leading-snug">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
         <div className="grid gap-14 lg:grid-cols-2">
           <ListBlock eyebrow="Who it is for" title="A good fit if you are" items={offer.forWhom} />
           <ListBlock eyebrow="Outcomes" title="What changes" items={offer.outcomes} />

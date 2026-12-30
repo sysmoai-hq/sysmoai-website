@@ -1,5 +1,6 @@
 import { blogPostsMeta } from './blogMeta';
 import { SERVICE_PAGES } from './offers';
+import { BUILD_SPRINT_PRICE, TEAM_TRAINING_PRICE } from './prices';
 
 export const SITE_URL = 'https://sysmoai.com';
 export const OG_IMAGE = `${SITE_URL}/opengraph.jpg`;
@@ -26,8 +27,8 @@ const pages: [path: string, title: string, description: string][] = [
     'AI workflow assessment, build sprints, custom AI systems and agents, managed AI operations, and executive and team AI training, each with a written scope.'],
   ['/approach', 'Our Approach to AI Delivery | SYSmoAI',
     'Written acceptance tests, human approval, data handling agreed up front, evaluation on real examples and full ownership transfer.'],
-  ['/pricing', 'Engagements and Pricing | SYSmoAI',
-    'How SYSmoAI engagements are priced: fixed scope, exclusions, acceptance test, running costs and terms, agreed in writing.'],
+  ['/pricing', 'AI Training & Automation Prices in Bangladesh | SYSmoAI',
+    `${TEAM_TRAINING_PRICE} for on-site AI training in Dhaka, ${BUILD_SPRINT_PRICE} for one automated workflow. Everything else is quoted in writing with scope and exclusions.`],
   ['/about', 'About | SYSmoAI, Led by Emon Hossain',
     'A founder-led AI systems studio in Dhaka, open to remote work with teams worldwide.'],
   ['/contact', 'Book a Discovery Call | SYSmoAI',
@@ -45,14 +46,14 @@ const pages: [path: string, title: string, description: string][] = [
 const SERVICE_SEO: Record<string, [title: string, description: string]> = {
   'ai-workflow-assessment': ['AI Workflow & Readiness Assessment | SYSmoAI',
     'A fixed-scope AI readiness assessment of your costliest workflows: options compared, risks noted, and a written decision on where AI should and should not go.'],
-  'build-sprint': ['AI Automation Build Sprint: One Workflow, Tested | SYSmoAI',
-    'One AI-assisted workflow designed, built and tested in your own tools to a written acceptance test, then handed over with training and documentation.'],
+  'build-sprint': ['AI Workflow Automation in Bangladesh, Fixed Price | SYSmoAI',
+    `One repeated task automated in your own tools for ${BUILD_SPRINT_PRICE}: agreed in writing, tested on five real examples, handed over in about 10 working days.`],
   'ai-systems-and-agents': ['Custom AI Systems & Agents | SYSmoAI',
     'Custom AI systems and agents for multi-step operations: retrieval over your documents, integrations, evaluation, logging and human approval where it matters.'],
   'managed-ai-operations': ['Managed AI Services & Monitoring | SYSmoAI',
     'Managed AI operations: monitoring, fixes and monthly improvements for the AI workflows you run, with a capped scope, written reports and a named owner.'],
-  'executive-ai-training': ['AI Training for Executives & Employees | SYSmoAI',
-    'Hands-on AI training for teams, in Dhaka or online: three of your own tasks done with AI in one session, plus a draft AI usage guideline and a 30-day check.'],
+  'executive-ai-training': ['Corporate AI Training in Dhaka, Bangladesh | SYSmoAI',
+    `Corporate AI training at your office in Dhaka: ${TEAM_TRAINING_PRICE} for a half-day session, up to 15 people. Your team finishes three of its own tasks.`],
   'n8n-automation': ['n8n Automation Consultant & Workflow Builds | SYSmoAI', ''],
   'ai-agent-development': ['AI Agent Development Services | SYSmoAI', ''],
   'rag-knowledge-assistant': ['RAG Knowledge Assistant for Business | SYSmoAI', ''],

@@ -3,10 +3,10 @@
 
 ## Services
 - AI Workflow Assessment: https://sysmoai.com/services/ai-workflow-assessment
-- Build Sprint (one workflow, written acceptance test): https://sysmoai.com/services/build-sprint
+- Build Sprint (AI workflow automation: one standard workflow for BDT 24,999, about 10 working days, tested on five real examples): https://sysmoai.com/services/build-sprint
 - AI Systems & Agents: https://sysmoai.com/services/ai-systems-and-agents
 - Managed AI Operations: https://sysmoai.com/services/managed-ai-operations
-- Executive & Team AI Training: https://sysmoai.com/services/executive-ai-training
+- Executive & Team AI Training (corporate AI training at your office in Dhaka, Bangladesh: BDT 35,000 for a half-day session, up to 15 people, one price for the group): https://sysmoai.com/services/executive-ai-training
 - n8n Workflow Automation (delivered as a Build Sprint): https://sysmoai.com/services/n8n-automation
 - AI Agent Development (delivered as AI Systems & Agents): https://sysmoai.com/services/ai-agent-development
 - RAG Knowledge Assistant (answers from your own documents, sources shown): https://sysmoai.com/services/rag-knowledge-assistant
