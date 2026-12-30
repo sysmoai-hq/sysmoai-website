@@ -16,6 +16,7 @@
 - Make and Zapier Automation (build, fix or take over): https://sysmoai.com/services/make-zapier-automation
 
 ## Guides
+- What corporate AI training costs in Bangladesh (published prices compared, checked 30 December 2026): https://sysmoai.com/blog/corporate-ai-training-cost-bangladesh
 - AI readiness assessment checklist: https://sysmoai.com/blog/ai-readiness-assessment-checklist
 - AI acceptable use policy, what to include: https://sysmoai.com/blog/ai-acceptable-use-policy-guide
 - RAG chatbot for business: https://sysmoai.com/blog/rag-chatbot-for-business-guide

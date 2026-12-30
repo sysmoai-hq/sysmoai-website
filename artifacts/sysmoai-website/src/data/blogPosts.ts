@@ -233,6 +233,8 @@ export interface FAQ {
       ctaLink: '/contact',
       relatedGroups: ['corporates'],
       internalLinks: [
+    { href: '/services/executive-ai-training', text: 'Corporate AI Training in Dhaka' },
+    { href: '/blog/corporate-ai-training-cost-bangladesh', text: 'What Corporate AI Training Costs' },
   
       ],
     },
@@ -4422,6 +4424,8 @@ Over a 4-year degree: <strong>~2,400 wasted hours = 10 months of your life</stro
       ctaLink: '/contact',
       relatedGroups: ['corporates'],
       internalLinks: [
+    { href: '/services/executive-ai-training', text: 'Corporate AI Training in Dhaka' },
+    { href: '/blog/corporate-ai-training-cost-bangladesh', text: 'What Corporate AI Training Costs' },
     { href: '/blog/corporates-system-reveal-enterprise-ai-playbook-2026', text: 'Related: AI Playbook' },
       ],
     },
@@ -5125,6 +5129,8 @@ You are. You review everything. You refine everything. You own everything. AI is
       ctaLink: '/contact',
       relatedGroups: ['consultants', 'agencies', 'sme-founders'],
       internalLinks: [
+    { href: '/services/executive-ai-training', text: 'Corporate AI Training in Dhaka' },
+    { href: '/blog/corporate-ai-training-cost-bangladesh', text: 'What Corporate AI Training Costs' },
     { href: '/blog', text: 'All Articles' }
       ],
     },
@@ -5243,6 +5249,8 @@ You are. You review everything. You refine everything. You own everything. AI is
       ctaLink: '/contact',
       relatedGroups: ['consultants', 'agencies', 'sme-founders'],
       internalLinks: [
+    { href: '/services/executive-ai-training', text: 'Corporate AI Training in Dhaka' },
+    { href: '/blog/corporate-ai-training-cost-bangladesh', text: 'What Corporate AI Training Costs' },
     { href: '/blog', text: 'All Articles' }
       ],
     }

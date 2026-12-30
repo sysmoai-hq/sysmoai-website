@@ -1,6 +1,8 @@
 import type { BlogPost } from './blogPosts';
+import { trainingCostGuide } from './guideTrainingCost';
 
 export const guides: BlogPost[] = [
+  trainingCostGuide,
   {
     slug: 'ai-readiness-assessment-checklist',
     title: `AI Readiness Assessment: A Practical Checklist`,
