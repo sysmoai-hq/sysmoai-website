@@ -100,7 +100,7 @@ export interface FAQ {
 <h2>Your 12-Month Preparation Plan</h2>
 
 <ol>
-<li><strong>Month 1:</strong> Build AI research + report system (free or ৳3,750)</li>
+<li><strong>Month 1:</strong> Build AI research + report system</li>
 <li><strong>Month 2:</strong> Deploy proposal accelerator. Win more, faster.</li>
 <li><strong>Month 3-4:</strong> Build knowledge base. Every project makes the next one better.</li>
 <li><strong>Month 5-6:</strong> Launch thought leadership pipeline. LinkedIn + newsletter automated.</li>
@@ -115,7 +115,7 @@ export interface FAQ {
       { question: `Will AI replace consultants?`, answer: `AI replaces TASKS, not consultants. Strategic thinking, client relationships, and expert judgment remain uniquely human. AI handles the labor that surrounds those activities.` },
     { question: `Are big firms really using AI?`, answer: `McKinsey, BCG, Deloitte, and Accenture have all publicly announced AI initiatives. Their juniors now produce senior-level deliverables. Independent consultants need AI systems to compete.` },
     { question: `What about client trust?`, answer: `Clients trust RESULTS. AI-enhanced deliverables are faster, more comprehensive, and more data-driven. Proper disclosure of AI assistance is increasingly expected and respected.` },
-    { question: `What's the minimum to be competitive in 2027?`, answer: `At minimum: AI research acceleration + proposal engine + basic knowledge base. That's achievable in 30 days for ৳3,750-25,000.` }
+    { question: `What's the minimum to be competitive in 2027?`, answer: `At minimum: AI research acceleration + proposal engine + basic knowledge base. A focused team can start on that in 30 days.` }
       ],
       ctaService: 'Discuss your workflow',
       ctaPrice: '',
@@ -797,9 +797,9 @@ export interface FAQ {
 
 <ol>
 <li><strong>This week:</strong> Set up WhatsApp Business auto-replies (free, 30 min)</li>
-<li><strong>This month:</strong> Build Notion order tracker + follow-up system (free or ৳3,750)</li>
+<li><strong>This month:</strong> Build Notion order tracker + follow-up system</li>
 <li><strong>Month 2-3:</strong> Add customer CRM + inventory tracking</li>
-<li><strong>Month 4-6:</strong> Full AI F-Commerce OS (৳25,000)</li>
+<li><strong>Month 4-6:</strong> Full AI F-Commerce OS</li>
 </ol>
 
 <h2>Start Now</h2>
@@ -913,7 +913,7 @@ export interface FAQ {
     { question: `Can this handle COD?`, answer: `Yes — COD tracking is built into the order management system.` },
     { question: `Which couriers are supported?`, answer: `Pathao, Steadfast, RedX, eCourier, and custom riders.` },
     { question: `I sell on live.`, answer: `Live selling orders can be logged the same way — customer DMs after live, AI captures the order.` },
-    { question: `What about returns?`, answer: `Return handling is included in the full Sprint package — auto-processes return requests and refunds.` }
+    { question: `What about returns?`, answer: `It can be added: the system logs and sorts return requests, and a person decides each one. Scope and price are agreed in writing.` }
       ],
       ctaService: 'Discuss your workflow',
       ctaPrice: '',
@@ -1137,7 +1137,7 @@ export interface FAQ {
 <p>You have 12 months to make the transition. Here's the path:</p>
 
 <ol>
-<li><strong>Month 1:</strong> Build your first AI system (even a simple proposal generator). Cost: ৳0-3,750.</li>
+<li><strong>Month 1:</strong> Build your first AI system (even a simple proposal generator).</li>
 <li><strong>Month 2:</strong> Offer your first AI-enhanced service to existing clients. "I've upgraded my process — here's what's new."</li>
 <li><strong>Month 3:</strong> Create a portfolio case study showing AI-enhanced results.</li>
 <li><strong>Month 4-6:</strong> Position yourself as an AI specialist in your niche. Update profiles, pricing, portfolio.</li>
@@ -2177,7 +2177,7 @@ export interface FAQ {
 <li>You can freelance or consult using the same AI skills</li>
 </ul>
 
-<p>The cost of building this insurance? ৳0-25,000. The cost of NOT having it? A career permanently behind the curve.</p>
+<p>The cost of building this insurance? A few focused weeks. The cost of NOT having it? A career permanently behind the curve.</p>
 
 <h2>Your Action Plan — Start This Week</h2>
 
@@ -2604,7 +2604,7 @@ One dashboard showing performance across ALL platforms. Which content type perfo
 <h2>Your 12-Month Adaptation Plan</h2>
 
 <ol>
-<li><strong>Month 1:</strong> Build a basic research OS — Notion knowledge base + AI literature tools. Cost: ৳0-2,500.</li>
+<li><strong>Month 1:</strong> Build a basic research OS — Notion knowledge base + AI literature tools.</li>
 <li><strong>Month 2-3:</strong> Use AI for one complete literature review. Document the process.</li>
 <li><strong>Month 4-6:</strong> Integrate AI into data analysis workflow. Publish a paper using AI-enhanced methods.</li>
 <li><strong>Month 7-9:</strong> Include AI methodology in next grant application.</li>
@@ -3041,7 +3041,7 @@ One dashboard showing performance across ALL platforms. Which content type perfo
 
 <h2>The Good News: AI Levels the Playing Field</h2>
 
-<p>You don't need Daraz's budget to have Daraz-level systems. An AI Business OS costs ৳3,750-25,000 and gives you:</p>
+<p>You don't need Daraz's budget to have Daraz-level systems. An AI Business OS gives you:</p>
 <ul>
 <li>Instant auto-replies (like a 24/7 customer service team)</li>
 <li>Order tracking (like a logistics company)</li>
@@ -3054,7 +3054,7 @@ One dashboard showing performance across ALL platforms. Which content type perfo
 <h2>Your 12-Month Survival Plan</h2>
 
 <ol>
-<li><strong>Month 1:</strong> WhatsApp auto-replies + basic order tracking. Cost: ৳0-3,750.</li>
+<li><strong>Month 1:</strong> WhatsApp auto-replies + basic order tracking.</li>
 <li><strong>Month 2-3:</strong> Customer CRM + follow-up system. Repeat orders increase 30%.</li>
 <li><strong>Month 4-6:</strong> Revenue dashboard + inventory tracking. Make data-driven decisions.</li>
 <li><strong>Month 7-12:</strong> Full AI Business OS. Compete with anyone.</li>
@@ -3171,7 +3171,7 @@ One dashboard showing performance across ALL platforms. Which content type perfo
       { question: `Works with WhatsApp Business?`, answer: `Yes — specifically designed for WhatsApp-centric businesses.` },
     { question: `I'm not tech-savvy.`, answer: `We build it. You use it. Simple as looking at your phone.` },
     { question: `Can my staff use it too?`, answer: `Yes — multi-user with role-based access.` },
-    { question: `What about bKash/Nagad integration?`, answer: `Payment tracking included in the dashboard. Full payment gateway integration available in the Sprint package.` },
+    { question: `What about bKash/Nagad integration?`, answer: `Payment tracking included in the dashboard. Full payment gateway integration is scoped and quoted separately.` },
     { question: `Will my customers notice?`, answer: `They'll notice BETTER service — faster replies, delivery tracking, follow-ups. Professional.` }
       ],
       ctaService: 'Discuss your workflow',
@@ -3540,14 +3540,14 @@ One dashboard showing performance across ALL platforms. Which content type perfo
 <p>Here's the path:</p>
 
 <ol>
-<li><strong>Month 1:</strong> Build your first AI study system (Notion + ChatGPT + spaced repetition). Cost: ৳0-3,750</li>
+<li><strong>Month 1:</strong> Build your first AI study system (Notion + ChatGPT + spaced repetition)</li>
 <li><strong>Month 2:</strong> Automate one workflow (research pipeline or note-taking). Add to portfolio.</li>
 <li><strong>Month 3:</strong> Build a project using n8n or AI agents. Document it.</li>
 <li><strong>Month 4-6:</strong> Apply AI to a real problem (thesis, internship, freelance project). Measurable results.</li>
 <li><strong>Month 7-12:</strong> You now have 3-5 AI projects on your CV. You're in the top 5% of graduates.</li>
 </ol>
 
-<p>Total cost: ৳3,750-25,000 over 12 months. Return: A career that's future-proof.</p>
+<p>Return: skills that stay useful as the tools change.</p>
 
 <h2>Start Now — Not Tomorrow, Not Next Semester</h2>
 
@@ -4198,7 +4198,7 @@ Over a 4-year degree: <strong>~2,400 wasted hours = 10 months of your life</stro
 </ul>
 
 
-<p>Compare that: Private tuition costs ৳5,000-15,000/month PER SUBJECT. The AI system costs ৳2,500 ONCE and covers ALL subjects. The math isn't even close.</p>
+<p>Compare that: Private tuition costs ৳5,000-15,000/month PER SUBJECT. The AI study system uses mostly free tools and covers every subject.</p>
 
 <h2>My Story: From Average Student to AI Systems Builder</h2>
 
